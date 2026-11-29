@@ -30,7 +30,7 @@ paths:
 ## Comments
 
 - Do not write comments. Names, types, and structure carry the meaning, and the
-  design conversation and the record carry the why.
+  design conversation carries the why.
 - Only a tunable constant or a platform trap the code cannot show earns a
   `///`. For a constant, say what it bounds and what you measured it against.
   Never summarise what the code does.
@@ -144,8 +144,9 @@ paths:
 
 ## SwiftUI
 
-- A view never starts async work: no `.task`, no `Task { }` in a body. It calls
-  a synchronous method on an app object. The app object owns the task.
+- A view never starts async work, so a body holds neither `.task` nor
+  `Task { }`. It calls a synchronous method on an app object, and the app object
+  owns the task.
 - A pane-level view reads app objects with `@Environment(T.self)`. A view
   stamped per row, and a `Commands` struct, take values and closures as lets.
 - A conditional modifier is `@ViewBuilder` over `if let`, returning `self` when
@@ -156,9 +157,9 @@ paths:
 
 - Each type stores one `private let logger` from the app's one `Logger` factory.
   Never construct a logger inline or share a global.
-- `error` for a failure handled by degrading, `notice` for a stage milestone,
-  `info` for a measurement, `debug` for chatter, `fault` for data the app cannot
-  load or save.
+- Log a failure handled by degrading at `error`, a stage milestone at `notice`,
+  a measurement at `info`, chatter at `debug`, and data the app cannot load or
+  save at `fault`.
 - A log message is a capitalised sentence without a period. Names and errors
   interpolate with `privacy: .public`. Hoist a member read to a local before the
   call.

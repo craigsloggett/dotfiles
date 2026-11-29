@@ -65,11 +65,11 @@ Authenticated GitHub user, for defaulting the owner:
 
 ## Rules
 
-- `--add-readme` seeds an initial commit so the default branch exists. Without
-  it the ruleset POST in the script doesn't have a branch to target.
-- A repo without a template doesn't start with scaffolding to clean up or
-  initial Dependabot PRs, so this skill skips those steps. Scaffold content
-  yourself in the local clone.
+- Without `--add-readme`, the ruleset POST in the script doesn't have a branch
+  to target.
+- Unlike `create-repo-from-template`, this skill doesn't merge initial
+  Dependabot PRs or clean up scaffolding, because a repo without a template
+  starts with neither. Scaffold content yourself in the local clone.
 - No release by default. If the user asks for one, run
   `gh release create v0.0.1 --repo <owner>/<name> --prerelease --title v0.0.1 --notes "Initial release"`.
 - If the API rejects the ruleset's `bypass_actors`, surface the error rather

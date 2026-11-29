@@ -64,16 +64,16 @@ description: >-
 
 ## Tools
 
-- Allowlist only what a reader needs, `tools: Read, Grep, Glob, Bash`. An
-  allowlist sets a bound where a denylist does not.
+- Allowlist only what a read-only agent needs, `tools: Read, Grep, Glob, Bash`.
+  An allowlist sets a bound where a denylist does not.
 - Scope non-recognized read-only commands (`shellcheck`, `tflint`) in
   `.claude/settings.json` `permissions.allow` and keep them out of frontmatter.
   The allowlist is project-wide, so allowlist only read-only commands.
 - Preload reference skills with `skills: [<skill-name>]` to inject their full
   content at startup, skipping a discovery step.
 - An investigator may hold Bash and write tools, but an auditor holds neither
-  Edit nor Write. If a read-only agent names them, refuse or switch the
-  archetype.
+  Edit nor Write. If a read-only agent names them, refuse or make the
+  agent an investigator.
 
 ## Body
 

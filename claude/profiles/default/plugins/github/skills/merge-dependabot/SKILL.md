@@ -34,7 +34,7 @@ branch with `git rev-parse --abbrev-ref HEAD` to return to it at the end, and
    CI or lint action ref, or changes a linter config) before the PRs it gates,
    because merging it changes what "green" means for the rest.
    Inspect with `gh pr diff <number> --name-only`. If ordering is unclear,
-   proceed anyway, because the rebase-after-merge loop in step 8 self-corrects.
+   proceed anyway, because step 8 rebases each remaining PR after every merge.
 4. Bring the next PR up to date with the default branch. If the PR is behind
    (merging an earlier PR moved the default branch), rebase it. Run
    `gh pr checkout <number>` and `git rebase origin/<default>`, regenerate any
@@ -42,8 +42,8 @@ branch with `git rev-parse --abbrev-ref HEAD` to return to it at the end, and
    conflict, prefer the Dependabot version bump and regenerate derived files
    rather than hand-merging them. If a conflict needs judgment, stop and ask.
 5. Read its check status with `gh pr checks <number>` (add `--watch` if runs are
-   still pending). All green: merge (step 7). A check failed: investigate (step
-   6).
+   still pending). If every check is green, merge (step 7). If a check failed,
+   investigate it (step 6).
 6. Investigate the failure with `gh run view <run-id> --log-failed` (run id from
    the failing check's link). Classify it:
    - Mechanical (deterministic, no judgment), where a check that verifies a
@@ -56,8 +56,8 @@ branch with `git rev-parse --abbrev-ref HEAD` to return to it at the end, and
      the failure as complex and stop. Commit signed, matching the target repo's
      commit convention (read its recent `git log`). Push with plain `git push`
      (or `git push --force-with-lease` if you rebased). Re-watch with
-     `gh pr checks <number> --watch`. Green: merge. Still failing: the failure
-     was not mechanical, so stop and ask.
+     `gh pr checks <number> --watch`. If the checks pass, merge. If they still
+     fail, the failure was not mechanical, so stop and ask.
    - Complex (needs judgment), such as a real test failure, a breaking API
      change, a type error, or anything needing a code edit. Stop and report the
      PR, the failing check, and the log excerpt. Ask the user before touching
@@ -77,8 +77,8 @@ branch with `git rev-parse --abbrev-ref HEAD` to return to it at the end, and
 
 ## Rules
 
-- Never put `[dependabot skip]` in a commit message: a plain human commit makes
-  Dependabot stop force-pushing the branch (preserving the fix), but the skip
-  string re-grants it permission to clobber.
+- Never put `[dependabot skip]` in a commit message. A plain human commit stops
+  Dependabot from force-pushing the branch, so the fix survives. The skip
+  string lets Dependabot force-push over it again.
 - Dependabot opens PRs asynchronously, so this merges whatever is open now. Run
   it again if more appear.

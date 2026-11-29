@@ -51,7 +51,7 @@ when_to_use: >-
   time (auth user, current repo, current branch). A `!` command cannot
   substitute values the user passes as arguments, so reference them inside a
   step instead (e.g. `git -C $source log` in step 2).
-- Pick one term for each concept, name the rejected alternatives, and move on.
+- Pick one term for each concept and name the rejected alternatives.
 - If the skill can verify that a file exists or a command is on PATH, have it
   verify.
 
@@ -67,8 +67,8 @@ when_to_use: >-
 
 ## Prose
 
-- Imperative second person. "Run the tests," not "you should consider running
-  the tests".
+- Write in the imperative second person, as in "Run the tests" rather than
+  "you should consider running the tests".
 - No hedging or meta, no "I'll help you", and no "this skill will".
 - Do not restate what tool output already shows. If `!git status` runs, do not
   also describe its output shape.

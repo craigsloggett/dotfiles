@@ -11,7 +11,7 @@ paths:
   boundary. Inner code does not revalidate.
 - Prefer functions and modules over classes. A class earns its place by holding
   state or satisfying a protocol.
-- Prefer fewer, deeper modules. No pass-through layers or speculative
+- Prefer fewer, deeper modules, without pass-through layers or speculative
   abstractions.
 - Declare a `Protocol` in the module that consumes it, and only when a consumer
   needs one. Return concrete types.
@@ -39,7 +39,8 @@ paths:
 
 - Optimise for local reasoning: a function should make sense without opening
   other files.
-- Small functions, early returns, blank lines between logical steps.
+- Write small functions, return early, and separate logical steps with blank
+  lines.
 - Comments explain why. Don't explain the language or the framework.
 - Write a docstring only when the name and signature leave a question open.
 - Use a comprehension for one transform or one filter. Use a loop once there is

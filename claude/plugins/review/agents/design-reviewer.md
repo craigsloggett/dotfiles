@@ -104,7 +104,7 @@ conventions differ from these principles, the repo wins.
   it separately. It never affects the verdict.
 - Say which changed packages or files you did not read in full.
 
-A finding from a past review, as an example: the client secret travels with
+A past review reported this finding. The client secret travels with
 every Bot Connector and Graph call, so each package that makes a call holds it.
 Simpler: `entra` returns a per-bot client built once from the app registration,
 and the secret stays inside `entra`.

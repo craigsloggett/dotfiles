@@ -15,7 +15,7 @@ gawk-ism that runs locally can break or behave differently in CI. Write to POSIX
 
 ## Gawk Extensions
 
-Non-POSIX features to avoid by default:
+Avoid these non-POSIX features by default:
 
 - String functions `gensub`, `patsplit`, `strtonum`, `asort`, `asorti`:
   gawk-only. Use POSIX `sub`/`gsub`/`split`/`match`.
@@ -46,12 +46,11 @@ Non-POSIX features to avoid by default:
 - Embed constant regex as `/regex/` literals, and reserve `-v var=...` for
   dynamic values (user input, environment data).
 - `awk -v` runs C-style string-escape processing on the value before the regex
-  engine sees it.
-- POSIX leaves unknown escapes like `\.` undefined. `mawk` strips the backslash
-  (with a warning), so a literal dot written as `\.` becomes `.` (any char).
-- Don't rely on this: the one true `awk` strips `\.` too, and behavior varies
-  across `awk` implementations and versions. Never count on a bare `\.`
-  surviving the `-v` layer.
+  engine sees it. POSIX leaves unknown escapes like `\.` undefined, and `mawk`
+  (with a warning) and the one true `awk` both strip the backslash, so a literal
+  dot written as `\.` becomes `.` (any char). Behavior also varies across `awk`
+  implementations and versions, so do not count on a bare `\.` surviving the
+  `-v` layer.
 - Regex literals (`/.../`) skip the string layer and behave consistently across
   `awk` implementations.
 - For dynamic patterns, the caller owns the double-escape (e.g. shell-level

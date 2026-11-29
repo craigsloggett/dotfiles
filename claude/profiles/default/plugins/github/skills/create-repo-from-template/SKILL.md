@@ -112,7 +112,7 @@ Authenticated GitHub user, for defaulting the owner:
   before cleanup, the Dependabot PRs merge before cleanup so it starts from the
   merged default branch, and cleanup lands as its own PR because the ruleset
   blocks direct pushes to the default branch.
-- Never change or push to the template repo. Treat it as read-only.
+- Treat the template repo as read-only.
 - The new repo's owner and the template's owner are independent. Never reuse the
   template's owner for the new repo unless the user asks.
 - Do not use `gh repo create --template`. Its GraphQL clone fails for a

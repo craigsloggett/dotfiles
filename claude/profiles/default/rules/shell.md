@@ -5,7 +5,8 @@ paths:
 
 ## POSIX Compliance
 
-- Shebang `#!/bin/sh`. Never `#!/bin/bash` or `#!/usr/bin/env bash`.
+- Start every script with `#!/bin/sh`. Never use `#!/bin/bash` or
+  `#!/usr/bin/env bash`.
 - Do not use bashisms such as `[[ ]]`, `local`, arrays, `source` (use `.`), or
   `set -o pipefail`.
 - Use `[ ... ]` for tests. Never use `test`.
@@ -22,8 +23,9 @@ paths:
 
 ## Quoting and Variable Expansion
 
-- Always `"${var}"`. Positional parameters are the exception and use bare double
-  quotes (`"$1"`, `"$@"`, `"$#"`). Never write `"${1}"`.
+- Brace and quote every variable expansion as `"${var}"`. Positional parameters
+  are the exception and use bare double quotes (`"$1"`, `"$@"`, `"$#"`). Never
+  write `"${1}"`.
 - Quote all command substitutions: `"$(command)"`.
 - Pass arguments through with `"$@"`. Never use `$*`.
 - Use `read -r`.
@@ -39,18 +41,19 @@ paths:
 - Set `trap cleanup EXIT INT TERM HUP` when creating temporary resources.
 - Traps don't inherit into subshells, so set them in the scope that owns the
   resource.
-- Single-statement failure: `cmd || die "msg"`.
-- Multi-statement failure: `if ! cmd; then ... fi`. Avoid the `{ }` block form.
-- One condition per statement, failing immediately with a specific message.
+- Handle a single-statement failure with `cmd || die "msg"`.
+- Wrap a multi-statement failure in `if ! cmd; then ... fi`, and avoid the
+  `{ }` block form.
+- Check one condition per statement and fail immediately with a specific
+  message.
 - Don't collect errors to report at the end and don't nest checks.
 - Use `cond || die "msg"` for single conditions and
   `if cond1 && cond2; then die "msg"; fi` for compound ones. Avoid
   `cond1 && cond2 && die "msg"`.
-- Fail fast across tool runs too. Run a sequence of tools as
-  `tool "$@" || exit 2` (or `|| die "msg"`) so a formatter failure stops the
-  linters that would repeat it.
-- Fail fast inside loops as well. One linter run per file or directory ends in
-  `|| exit 2`, like any other tool run.
+- Run a sequence of tools as `tool "$@" || exit 2` (or `|| die "msg"`) so a
+  formatter failure stops the linters that would repeat it.
+- Inside a loop, end each per-file or per-directory linter run in `|| exit 2`,
+  like any other tool run.
 - Collect a status (`status=0`, `|| status=2`, `exit "${status}"`) only in a
   dispatcher that runs separate handlers, so one handler's failure doesn't skip
   the formatting the others do.
@@ -74,7 +77,7 @@ paths:
   `$TMPDIR`. Never hard-code `/tmp`.
 - Write atomically: `mktemp` a staging file in the target's directory, then `mv`
   into place.
-- No predictable `.new`/`.tmp`/`.bak` suffixes.
+- Don't give staging files predictable `.new`/`.tmp`/`.bak` suffixes.
 - Register cleanup via `trap` immediately after `mktemp`, before any failure
   path can leak the resource.
 - Set one trap covering all cleanup near the top of `main()` (or top-level for
@@ -88,8 +91,8 @@ paths:
 - The prelude runs after `set -euf` and before function definitions.
 - Assert required inputs with the `:` no-op (validate, don't bind):
   `: "${INPUT_FILE:?file input is required}"`.
-- Include default assignments (`${VAR:=}`).
-- Include tool checks (`command -v`).
+- The prelude also holds default assignments (`${VAR:=}`) and tool checks
+  (`command -v`).
 - Place each validation in the scope that assigns its variable, after the
   assignment, because a check on an unset variable aborts under `set -u`.
 - With a `main()`, bind working variables there.
@@ -151,7 +154,7 @@ paths:
   simplify).
 - Keep functions short and focused: prefer scripts under ~100 lines and
   functions under ~50 lines.
-- `snake_case` for functions and variables.
+- Name functions and variables in `snake_case`.
 - Split embedded program text (`awk`, `jq`, `sed`, SQLite, `python -c`,
   heredocs) across lines when it exceeds one short line. Open the quote on the
   command line, indent the body two spaces, and close the quote on its own line

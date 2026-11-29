@@ -108,9 +108,9 @@ paths:
 - Use `for_each` for collections.
 - Avoid `depends_on` unless necessary. Prefer implicit dependencies.
 - Use `moved` blocks for resource renames to avoid destroy/recreate.
-- Root modules: pin provider versions to an exact version (`5.0.0`).
-- Pin to the latest version available.
-- Shared modules: constrain only the minimum provider version with `>=`, so
+- In root modules, pin each provider to the latest available version as an
+  exact version (`5.0.0`).
+- In shared modules, constrain only the minimum provider version with `>=`, so
   callers can select a newer version other parts of their configuration need.
 - Use `aws_iam_policy_document` data sources for IAM policies. They are
   type-safe, easier to read, and composable. Avoid inline `jsonencode` blocks
@@ -127,8 +127,6 @@ paths:
   context with a clear `error_message`.
 - Consider a `check` block when a resource's expected behavior is worth
   verifying but a failure shouldn't block operations.
-- Choose a validation method by whether it should block operations and which
-  workflow phase it runs in.
 
 ## Tests
 

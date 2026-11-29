@@ -52,7 +52,7 @@ skeleton files, and stop to ask only when a placeholder's value is ambiguous.
      the `LICENSE` copyright from the name and current year above.
    - Remove pure template-marketing files and instruction comments ("this is a
      template for X" metadata, file checklists, "Replace with" / "Delete this").
-   - Ask only when a placeholder's value is unknowable.
+   - Ask only when a placeholder's value is ambiguous.
 4. Keep skeleton files. A `.gitkeep`, an empty placeholder directory, or a
    skeleton `action.yml`/`main.tf` is for the user to fill in, so it does not
    count as a template artifact. Set obvious placeholder
@@ -62,7 +62,8 @@ skeleton files, and stop to ask only when a placeholder's value is ambiguous.
    and file contents. Preserve auto-generated markers (e.g.
    `<!-- BEGIN_TF_DOCS -->` / `<!-- END_TF_DOCS -->`). Report what you wrote so
    the user can refine it.
-6. Run linters: `make lint` if a `Makefile` exists, else by type:
+6. Run `make lint` if a `Makefile` exists. Otherwise, run the linters for the
+   project's type:
    - Terraform: `terraform fmt -check`, `terraform validate`
    - Go: `go vet ./...`
    - Shell: `shellcheck` on `.sh` files

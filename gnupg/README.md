@@ -1,6 +1,6 @@
-# GPG Master Key and Subkeys
+# GPG Primary Key and Subkeys
 
-## Generate the GPG Master Key Pair
+## Generate the GPG Primary Key Pair
 
 ```shell
 gpg --full-generate-key
@@ -37,15 +37,15 @@ Please specify how long the key should be valid.
 Key is valid for? (0) 1y
 ```
 
-At this point, it will ask for your name and email and a password for the key
-pair. To confirm the key,
+It then asks for your name, email, and a password for the key pair. To confirm
+the key, list the secret keys:
 
 ```shell
 gpg --list-secret-keys --with-subkey-fingerprints
 ```
 
 For increased security, use only subkeys on your regular machine and store your
-master key offline.
+primary key offline.
 
 ## Generate the GPG Signing Subkey
 
@@ -102,7 +102,7 @@ Current allowed actions: Sign Certify
 Your selection? S
 ```
 
-## Export and Backup Keys
+## Export and Back up Keys
 
 ```shell
 gpg --output public-keys.gpg --armor --export XXXXXXXXXXXXXXXXXXXXXXXXXXXX
@@ -110,26 +110,25 @@ gpg --output secret-keys.gpg --armor --export-secret-key XXXXXXXXXXXXXXXXXXXXXXX
 gpg --output secret-subkeys.gpg --armor --export-secret-subkeys XXXXXXXXXXXXXXXXXXXXXXXXXXXX
 ```
 
-Backup these files to an offline location like an external USB drive.
+Back up these files to an offline location like an external USB drive.
 
 ## Remove the Primary Key
 
-We need to remove the primary key from our main machine:
+Remove the primary key from your main machine:
 
 ```shell
 gpg --delete-secret-keys XXXXXXXXXXXXXXXXXXXXXXXXXXXX
 ```
 
-Then import just the subkeys which allow us to sign and encrypt from our local
-device, but not be able to generate new subkeys without re-importing the master
-key.
+Then import only the subkeys. They let you sign and encrypt on your local
+device, but you can't generate new subkeys without re-importing the primary key.
 
 ```shell
 gpg --import secret-subkeys.gpg
 ```
 
-Now, we want to trust the imported keys by entering in `trust` in the `gpg>`
-prompt:
+To trust the imported keys, open them for editing and type `trust` at the
+`gpg>` prompt:
 
 ```shell
 gpg --edit-key XXXXXXXXXXXXXXXXXXXXXXXXXXXX

@@ -54,4 +54,4 @@ The files this PR changes, against its base branch:
   subject mentions still belongs.
 - Backtick identifiers such as inputs, outputs, filenames, flags, and function
   names.
-- Don't invent. Every statement must trace to something in the diff.
+- Trace every statement to something in the diff.

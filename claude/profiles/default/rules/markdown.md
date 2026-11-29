@@ -7,8 +7,8 @@ paths:
 
 - Format with `rumdl` and ensure the file passes `rumdl check`.
 - Match the heading case the repo already uses. Default to Title Case.
-- Be clear and concise as possible by asking the question "if I remove this,
-  will the reader misunderstand?", if they won't, remove it.
+- Ask of each sentence whether the reader would misunderstand without it, and
+  remove it if not.
 - Wrap prose at 80 columns. Tables, fenced code blocks, and a line whose only
   overflow is a URL are exempt.
 - Do not lead a bullet with a bold label. If `**Foo**: bar` is the whole bullet,

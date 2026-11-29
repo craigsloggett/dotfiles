@@ -15,8 +15,8 @@ Write code a reviewer can understand one piece at a time.
 
 - Make invalid states unrepresentable. Parse input into trusted types at the
   boundary. Inner code does not revalidate.
-- Prefer fewer, deeper modules. No pass-through layers or
-  speculative abstractions.
+- Prefer fewer, deeper modules, without pass-through layers or speculative
+  abstractions.
 - Interfaces belong to the consumer and appear only when a consumer needs one.
   Return concrete types.
 - Standard library first. A new dependency needs a reason.
@@ -29,7 +29,8 @@ Write code a reviewer can understand one piece at a time.
 
 - Optimise for local reasoning: a function should make sense without opening
   other files.
-- Small functions, early returns, blank lines between logical steps.
+- Write small functions, return early, and separate logical steps with blank
+  lines.
 - Comments explain why. Don't explain the language or the framework.
 
 ## Errors
