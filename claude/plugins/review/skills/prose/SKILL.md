@@ -72,7 +72,7 @@ followed by what to write instead. Real before and after pairs for each are in
   all for semicolons.
 - Repetitive structure, such as sentences of the same length and rhythm,
   sibling bullets that open the same way, or two parallel "never" clauses in
-  one sentence. Vary it.
+  one sentence. Vary the sentences, and keep each one a full sentence.
 - A thing that acts with nothing said about what it acts on, as in "the account
   type decides alone". Say what happens to what ("every directory account
   counts as in the tenant").
@@ -82,10 +82,11 @@ followed by what to write instead. Real before and after pairs for each are in
 - Openers that restate the topic or praise the question, and closers that
   summarise, offer further help, or ask a follow-up. Delete them.
 - Headings and table column headers that sound like a guide, such as "How to
-  read this", "What the service does", or a column headed "What it adds". Use a
-  plain label ("Commits", "Behaviour", "Adds"). Keep a template's headings
-  verbatim, even when they sound like a guide, and do not add headings to short
-  sections.
+  read this", "What the service does", or a column headed "What it adds", and
+  generic slots such as "Core Idea" or "The Problem". Use a plain label that
+  names the topic ("Commits", "Behaviour", "Factory Assumptions"). Keep a
+  template's headings verbatim, even when they sound like a guide, and do not
+  add headings to short sections.
 - A list introduced by a fragment and a colon, such as "Benefits:", "Key
   points:", or "Pass 1, declarations:". A colon may introduce a list only when
   the intro is a complete sentence with its own subject and verb, as in "The
@@ -137,11 +138,12 @@ followed by what to write instead. Real before and after pairs for each are in
 ### Gotchas
 
 - Do not replace a removed pattern with its nearest equivalent. Fragment list
-  intros turned into subheadings, em dashes turned into semicolons, and a
-  "which" clause turned into "; it" each swap one tic for another.
-- Cover the second sentence of a two-sentence bullet. If the first still tells
-  the reader what to do, as in "Indent with spaces. Do not use tabs.", keep the
-  bullet.
+  intros turned into subheadings, em dashes turned into semicolons, a "which"
+  clause turned into "; it", and full sentences cut to labels or noun phrases
+  ("1. Meaning.", "One `main`.") each swap one tic for another.
+- Cover the second sentence of a two-sentence bullet. If the first still says
+  something on its own, as in "Indent with spaces. Do not use tabs." or "Review
+  is the scarce resource. Route work by risk.", keep the bullet.
 - Rewording a negative can change the claim. "Knows nothing about the core" and
   "doesn't import anything from the core" say different things, so list each
   shift for the user to check.
