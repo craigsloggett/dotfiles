@@ -95,6 +95,12 @@ followed by what to write instead. Real before and after pairs for each are in
   lists for parallel items a reader scans.
 - Bullets that start with a bold label and colon. Write a sentence that names
   its subject.
+- Bullets that open with a short sentence the next one has to explain, as in
+  "Grant what's true. Agents produce a lot of working code." The first
+  sentence is a label without the bold. Fold it into one sentence that says
+  the thing ("Concede that agents produce a lot of working code"). When every
+  sibling has this shape, check whether the list is one argument that belongs
+  in a paragraph.
 - Bold scattered for emphasis. Remove it, except on terms a reader would scan
   for.
 - Emoji, and tables for content that isn't tabular. Remove the emoji, and write
@@ -105,28 +111,25 @@ followed by what to write instead. Real before and after pairs for each are in
 
 ### Steps
 
-1. Save the original before editing. For a PR, write
-   `gh pr view <n> --json body -q .body` to `original.md` in the scratchpad and
-   copy it to `draft.md`.
+1. Edit a file in place. For a PR, write `gh pr view <n> --json body -q .body`
+   to `draft.md` in the scratchpad and edit that.
 2. Scan for candidates and read each hit in context, because a hit is a
-   candidate and not a verdict.
+   candidate and not a verdict. `<file>` is the file or `draft.md`.
 
    ```sh
-   grep -nE ':$|, which|rather than|instead of|not just|\b(no|nothing|never|none|only)\b|—|\*\*' draft.md
-   grep -niwE 'delve|leverage|robust|seamless|crucial|pivotal|comprehensive|nuanced|landscape|realm|tapestry|testament|foster|underscore|navigate|streamline|unlock|elevate|really|truly|genuinely|honestly|simply|incredibly|very|worth noting' draft.md
-   grep -nE '^#|^\|' draft.md
+   grep -nE ':$|, which|rather than|instead of|not just|\b(no|nothing|never|none|only)\b|—|\*\*' <file>
+   grep -niwE 'delve|leverage|robust|seamless|crucial|pivotal|comprehensive|nuanced|landscape|realm|tapestry|testament|foster|underscore|navigate|streamline|unlock|elevate|really|truly|genuinely|honestly|simply|incredibly|very|worth noting' <file>
+   grep -nE '^#|^\|' <file>
    ```
 
 3. Read the whole text as well. Groups of three, repetitive structure, unseen
    alternatives, made-up labels, things that act on nothing, and most contrast
    framing don't show up in the scan.
-4. Fix each finding in the draft, then run the scan again and reread every line
-   you changed.
-5. Write the draft back. For a PR, run `gh pr edit <n> --body-file draft.md`,
-   then diff `gh pr view` against the draft to confirm it landed.
+4. Fix each finding, then run the scan again and reread every line you changed.
+5. For a PR, run `gh pr edit <n> --body-file draft.md`, then diff `gh pr view`
+   against the draft to confirm it landed.
 6. Report the fixes grouped by pattern. List separately each sentence whose
-   claim shifted and each hit you kept, with the reason, and give the path to
-   the saved original.
+   claim shifted and each hit you kept, with the reason.
 
 <!-- vale Global.VerbNo = NO -->
 <!-- vale Global.NotClause = NO -->
@@ -136,6 +139,9 @@ followed by what to write instead. Real before and after pairs for each are in
 - Do not replace a removed pattern with its nearest equivalent. Fragment list
   intros turned into subheadings, em dashes turned into semicolons, and a
   "which" clause turned into "; it" each swap one tic for another.
+- Cover the second sentence of a two-sentence bullet. If the first still tells
+  the reader what to do, as in "Indent with spaces. Do not use tabs.", keep the
+  bullet.
 - Rewording a negative can change the claim. "Knows nothing about the core" and
   "doesn't import anything from the core" say different things, so list each
   shift for the user to check.

@@ -1,7 +1,7 @@
 ## Before and After
 
-Each pair is a real fix, with the project's names replaced. The last five
-rows show a fix to avoid, a fix to flag, and three hits to keep.
+Each pair is a real fix, with the project's names replaced. The last six
+rows show a fix to avoid, a fix to flag, and four hits to keep.
 
 <!-- vale off -->
 | Pattern                 | Before                                                                                                                   | After                                                                                                                                                         |
@@ -20,6 +20,7 @@ rows show a fix to avoid, a fix to flag, and three hits to keep.
 | Guide heading           | `### How to read this`                                                                                                   | `### Commits`                                                                                                                                                 |
 | Guide column header     | A table column headed "What it adds".                                                                                    | The column is headed "Adds".                                                                                                                                  |
 | Bold-label bullet       | `- **Inbound** (handler.go): verifies each request's token.`                                                             | A paragraph that opens by naming the file, as in "The handler in `handler.go` verifies each request's token."                                                 |
+| Label bullet            | `- Grant what's true. Agents produce a lot of working code.`                                                             | `- Concede that agents produce a lot of working code.`                                                                                                        |
 | Scattered bold          | It runs on the core as it is today, with **no core or schema changes**.                                                  | It runs on the core as it is today and doesn't change the core or the schema.                                                                                 |
 | Colon gloss in a cell   | `tokens`: client-credentials tokens                                                                                      | The file moved to its own Files column, and the cell reads "Client-credentials tokens".                                                                       |
 | Parallel clauses        | The tokens never leave the package, and the clients never see the secret.                                                | The tokens stay inside the package, and the clients never see the secret.                                                                                     |
@@ -30,4 +31,5 @@ rows show a fix to avoid, a fix to flag, and three hits to keep.
 | Kept on purpose         | `tenant_id` must be the directory id, not a domain name.                                                                 | Unchanged, because the contrast warns about a real mistake.                                                                                                   |
 | Kept on purpose         | `## Why this matters to the customer` in an RFC.                                                                         | Unchanged, because the heading comes from the RFC template.                                                                                                   |
 | Kept on purpose         | The sender tries again only if the failure is retryable.                                                                 | Unchanged, because the condition is what the sentence says.                                                                                                   |
+| Kept on purpose         | `- Indent with spaces. Do not use tabs.`                                                                                 | Unchanged, because the first sentence is an instruction on its own.                                                                                           |
 <!-- vale on -->
