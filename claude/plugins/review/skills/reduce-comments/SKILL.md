@@ -8,7 +8,7 @@ when_to_use: >-
   comment, named files, or the current branch's diff.
 ---
 
-## The Bar
+## Threshold
 
 The user's dislike of a comment is enough reason to remove it. When they point
 at one, delete it. Do not defend it, negotiate, or restate its value. The tests

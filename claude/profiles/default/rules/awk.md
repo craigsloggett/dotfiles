@@ -13,7 +13,7 @@ paths:
 gawk-ism that runs locally can break or behave differently in CI. Write to POSIX
 `awk`, and reach for an extension only when you know the runtime is `gawk`.
 
-## POSIX Vs Gawk
+## Gawk Extensions
 
 Non-POSIX features to avoid by default:
 
