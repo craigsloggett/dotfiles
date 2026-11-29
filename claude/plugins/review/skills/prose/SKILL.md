@@ -86,8 +86,11 @@ followed by what to write instead. Real before and after pairs for each are in
   plain label ("Commits", "Behaviour", "Adds"). Keep a template's headings
   verbatim, even when they sound like a guide, and do not add headings to short
   sections.
-- A list introduced by a line ending in a colon. End the intro with a period,
-  or fold the list into the paragraph.
+- A list introduced by a fragment and a colon, such as "Benefits:", "Key
+  points:", or "Pass 1, declarations:". A colon may introduce a list only when
+  the intro is a complete sentence with its own subject and verb, as in "The
+  analyser runs two passes:". Rewrite the fragment as that sentence, or fold
+  the list into the paragraph.
 - Bullets that fragment connected reasoning. Convert them to prose, and keep
   lists for parallel items a reader scans.
 - Bullets that start with a bold label and colon. Write a sentence that names
@@ -130,9 +133,9 @@ followed by what to write instead. Real before and after pairs for each are in
 <!-- vale Global.Semicolon = NO -->
 ### Gotchas
 
-- Do not replace a removed pattern with its nearest equivalent. Colon-led lists
-  turned into subheadings, em dashes turned into semicolons, and a "which"
-  clause turned into "; it" each swap one tic for another.
+- Do not replace a removed pattern with its nearest equivalent. Fragment list
+  intros turned into subheadings, em dashes turned into semicolons, and a
+  "which" clause turned into "; it" each swap one tic for another.
 - Rewording a negative can change the claim. "Knows nothing about the core" and
   "doesn't import anything from the core" say different things, so list each
   shift for the user to check.
