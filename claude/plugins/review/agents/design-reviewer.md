@@ -59,28 +59,28 @@ may be two modules.
 
 Check each module for these shapes.
 
-- A shallow module. Its interface is nearly as large as its body, so a caller
+- A shallow module has an interface nearly as large as its body, so a caller
   saves little by using it.
-- A pass-through. A method or layer forwards a call with the same signature, or
-  a value travels through code that only hands it on.
-- A split that is too thin. The branch splits types, files, or packages so
-  finely that each does little. A piece earns its own type or file when it has
-  fields or handling of its own.
-- Leaked knowledge. Two modules both encode one fact, such as a wire format,
-  the shape of an id, or a retry rule, so a change to that fact touches both.
+- A pass-through is a method or layer that forwards a call with the same
+  signature, or code that only hands a value on.
+- A split that is too thin divides types, files, or packages so finely that
+  each does little. A piece earns its own type or file when it has fields or
+  handling of its own.
+- Leaked knowledge is one fact, such as a wire format, the shape of an id, or a
+  retry rule, encoded in two modules, so a change to that fact touches both.
   An exported raw value that callers could misuse is the same problem.
-- An error the design could remove. Every caller handles it the same way, or
-  it guards a state a type could make impossible. Validation repeated past the
-  boundary that parsed the input belongs here too.
-- An interface nobody needs. It has one implementation and its consumer would
-  work with the concrete type, or its producer declares it when the consumer
-  should.
-- A responsibility split without saying so. The caller has to do something the
-  callee's interface doesn't mention, such as retrying after the callee drops a
-  token.
-- A name in the wrong terms. It uses another domain's word for the thing, needs
-  its comment to make sense, or misleads beside its siblings. One name per
-  domain on each side of a package boundary is a translation, and is fine.
+- An error the design could remove is one every caller handles the same way,
+  or one that guards a state a type could make impossible. Validation repeated
+  past the boundary that parsed the input belongs here too.
+- An interface nobody needs has one implementation and a consumer that would
+  work with the concrete type, or a producer that declares it when the
+  consumer should.
+- A responsibility split without saying so leaves the caller to do something
+  the callee's interface doesn't mention, such as retrying after the callee
+  drops a token.
+- A name in the wrong terms uses another domain's word for the thing, needs its
+  comment to make sense, or misleads beside its siblings. One name per domain
+  on each side of a package boundary is a translation, and is fine.
 
 Prove each suspicion against the code. Count the cost in the names a caller
 must know, the files a change crosses, and the call sites that repeat a check.

@@ -43,7 +43,7 @@ Authenticated GitHub user, for defaulting the owner:
 
 !`${CLAUDE_SKILL_DIR}/../../scripts/repo-corpus.sh`
 
-1. Pre-flight. Run `gh auth status`. If it fails, hand back to the user to run
+1. Run `gh auth status`. If it fails, hand back to the user to run
    `gh auth login`.
 2. Resolve the template into `<template>` (full `owner/repo`).
    - If `$template` or the request names a kind in the table above, use its

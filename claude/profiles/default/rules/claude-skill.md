@@ -38,24 +38,22 @@ when_to_use: >-
 ## Scope
 
 - One job per skill. Multi-purpose skills branch internally and balloon.
-- A skill earns its existence from gotchas. Without gotchas to capture, do not
-  write it.
+- Without gotchas to capture, do not write the skill.
 
 ## Body
 
-- Gotchas are the load-bearing content. Conventions are derivable from the code,
-  but gotchas are what justify the skill.
-- Show, do not tell. A conformant example in `examples/` beats a paragraph
-  describing the shape.
+- Spend the body on gotchas. Conventions are derivable from the code, but
+  gotchas are what justify the skill.
+- Put a conformant example in `examples/` instead of a paragraph describing the
+  shape.
 - Inline shell with `!` injects real state. Prefer `!git diff HEAD` over "look
   at the current diff". Only pin `!command` for ambient state available at load
   time (auth user, current repo, current branch). A `!` command cannot
   substitute values the user passes as arguments, so reference them inside a
   step instead (e.g. `git -C $source log` in step 2).
-- Commit to terminology. Pick one term, name the rejected alternatives, move
-  on.
-- Check, do not guess. If the skill can verify a file exists or a command is on
-  PATH, have it verify.
+- Pick one term for each concept, name the rejected alternatives, and move on.
+- If the skill can verify that a file exists or a command is on PATH, have it
+  verify.
 
 ## Structure
 
@@ -74,4 +72,4 @@ when_to_use: >-
 - No hedging or meta, no "I'll help you", and no "this skill will".
 - Do not restate what tool output already shows. If `!git status` runs, do not
   also describe its output shape.
-- Headers earn their place. A header over two lines of content wastes space.
+- Do not put a header over two lines of content.

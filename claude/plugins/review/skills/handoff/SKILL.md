@@ -38,9 +38,9 @@ Working tree: !`git status --short`
 
 - Never pass a reviewer your own read of the change, what it should do, or what
   you suspect. A reviewer handed a hypothesis tends to confirm it.
-- The reviewers split the work. The consistency reviewer owns `rules/*.md` and
-  sibling gaps, the code reviewer owns defects, and the design reviewer owns
-  structure. If two report the same line, relay both and say they overlap.
+- The consistency reviewer owns `rules/*.md` and sibling gaps, the code reviewer
+  owns defects, and the design reviewer owns structure. If two report the same
+  line, relay both and say they overlap.
 - A reviewer can end without sending its report. It has still done the
   reading, so resume it with SendMessage and ask for the report.
 - One design reviewer does not get through a large branch. A review of four new
@@ -57,4 +57,4 @@ Working tree: !`git status --short`
   failing lint check feeds its errors into every review, so run behind green
   lint. If the working tree differs from the one above afterwards, tell the
   user which files changed.
-- Acting on a finding moves code. Run this skill again afterwards.
+- Run this skill again after acting on a finding, because the fix moves code.

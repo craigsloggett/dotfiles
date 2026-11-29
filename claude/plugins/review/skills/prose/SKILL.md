@@ -168,7 +168,7 @@ followed by what to write instead. Real before and after pairs for each are in
 - Code comments follow their language's doc conventions first, such as a Go
   doc comment starting with the name. Trimming comments belongs to
   `review:reduce-comments`.
-- The report is prose too. Write it in plain sentences, without bold-label
+- Write the report as prose too, in plain sentences without bold-label
   bullets.
 <!-- vale Global.VerbNo = YES -->
 <!-- vale Global.NotClause = YES -->

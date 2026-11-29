@@ -30,9 +30,9 @@ branch with `git rev-parse --abbrev-ref HEAD` to return to it at the end, and
    capitalize only it with `gh pr edit <number> --title "<corrected>"`, so
    `chore(ci): bump actions/checkout ...` becomes
    `chore(ci): Bump actions/checkout ...`.
-3. Order the work. A PR that redefines the checks (touches `.github/workflows/`,
-   bumps a CI or lint action ref, or changes a linter config) must merge before
-   the PRs it gates, because merging it changes what "green" means for the rest.
+3. Merge a PR that redefines the checks (touches `.github/workflows/`, bumps a
+   CI or lint action ref, or changes a linter config) before the PRs it gates,
+   because merging it changes what "green" means for the rest.
    Inspect with `gh pr diff <number> --name-only`. If ordering is unclear,
    proceed anyway, because the rebase-after-merge loop in step 8 self-corrects.
 4. Bring the next PR up to date with the default branch. If the PR is behind
@@ -65,10 +65,10 @@ branch with `git rev-parse --abbrev-ref HEAD` to return to it at the end, and
 7. Merge. Read the allowed styles from `gh api repos/<owner>/<repo>`
    (`merge_commit_allowed`, `squash_merge_allowed`, `rebase_merge_allowed`) and
    merge with the matching `gh pr merge <number> --merge | --squash | --rebase`.
-8. After a merge the default branch moved. Run `git fetch origin`, then loop
-   back to step 1 to re-list (catching PRs opened meanwhile), re-evaluate, and
-   rebase any remaining Dependabot PR that is now behind. Continue until no
-   mergeable Dependabot PR remains.
+8. After each merge, run `git fetch origin`, because the default branch has
+   moved. Then loop back to step 1 to re-list (catching PRs opened meanwhile),
+   re-evaluate, and rebase any remaining Dependabot PR that is now behind.
+   Continue until no mergeable Dependabot PR remains.
 9. Return to the recorded branch with `git checkout <original-branch>`. If that
    is the default branch, run `git pull --ff-only`. Report the PRs that merged,
    the ones you fixed or rebased first, and the ones you handed back as
