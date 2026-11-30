@@ -8,6 +8,7 @@ when_to_use: >-
   machine-written, whether a named file, a PR description, or the prose this
   session wrote, and before posting a PR description or document you drafted for
   them.
+argument-hint: '[file | PR number | URL | "quoted text"]'
 ---
 
 ## Review Prose
