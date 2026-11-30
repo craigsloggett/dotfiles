@@ -58,7 +58,14 @@ followed by what to write instead. Real before and after pairs for each are in
 ### Sentences to Fix
 
 - Contrast against something nobody claimed, as in "It's not X, it's Y" or
-  "errors rather than wrong output". State Y directly.
+  "errors rather than wrong output". Split across two sentences it is the same
+  pattern, as in "AI doesn't create new practices. It removes the excuse for
+  skipping the old ones." or "Speed was never the problem. Trust was." State Y
+  directly, and state it once. A document that makes the same inversion in
+  several sections is restating its thesis each time.
+- Pseudo-clefts that stage a reveal, as in "The economics are what changed" or
+  "Writing code was never what limited the org". Make the subject the subject
+  ("The economics changed").
 - A justification that rules out an alternative the reader was never shown.
   Introduce the alternative and then give the reasons, or delete the
   justification.
