@@ -8,6 +8,6 @@ scope:
   - table.header
   - strong
 raw:
-  - ^(?:part|step|phase|section|chapter|stage)
+  - ^(?:part|step|phase|section|chapter|stage|pass|round|iteration|option|week|sprint|milestone)
   - \s+(?:\d+|[ivx]+|one|two|three|four|five)\b
   - '[,:.]?'
