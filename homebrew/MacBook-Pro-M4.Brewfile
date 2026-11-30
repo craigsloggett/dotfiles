@@ -35,6 +35,7 @@ brew "vale"
 brew "yamlfmt"
 brew "yamllint"
 brew "ykman"
+brew "yq"
 brew "zsh-autosuggestions"
 
 brew "gopls"
