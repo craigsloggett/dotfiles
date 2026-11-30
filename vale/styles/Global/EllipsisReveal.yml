@@ -1,5 +1,5 @@
 extends: existence
-message: Check '%s' for a denial then a reveal. State the point directly.
+message: Check '%s' for a denial then a reveal. State the point once, without a ', not' tail.
 level: warning
 vocab: false
 raw:

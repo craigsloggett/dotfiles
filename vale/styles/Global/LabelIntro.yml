@@ -1,5 +1,5 @@
 extends: existence
-message: List intro '%s' is a label standing in for a heading. Write a sentence.
+message: List intro '%s' is a label standing in for a heading. Write a sentence. A heading would be the same label.
 level: warning
 vocab: false
 scope: text & doc(p:has(+ ul, + ol))

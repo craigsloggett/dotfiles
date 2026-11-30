@@ -1,5 +1,5 @@
 extends: existence
-message: Pseudo-cleft '%s' stages a reveal. Lead with the subject.
+message: Pseudo-cleft '%s' stages a reveal. Lead with the subject and state the point once.
 level: warning
 vocab: false
 ignorecase: true
