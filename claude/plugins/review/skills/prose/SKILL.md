@@ -18,7 +18,8 @@ technical and short on time, so every sentence has to carry information. Delete
 a sentence that only announces, restates, or emphasises.
 
 Preserve every fact, claim, number, and technical term, and do not add content.
-Leave code blocks, commands, and quotes untouched.
+Leave code blocks, commands, quotes, and verbatim records such as meeting
+transcripts untouched.
 
 Every bullet in the three "to Fix" sections is a pattern to find and remove,
 followed by what to write instead. Real before and after pairs for each are in
@@ -27,6 +28,8 @@ followed by what to write instead. Real before and after pairs for each are in
 ### Scope
 
 - A file, PR number, or URL in the arguments means review that text.
+- A directory means every Markdown file under it, except templates and
+  generated files such as `terraform-docs` output.
 - Quoted text in the arguments means find it and review the paragraph around it.
 - No arguments means review the prose this session wrote or edited, such as PR
   descriptions, Markdown files, commit subjects, and comments in the branch
@@ -121,7 +124,11 @@ followed by what to write instead. Real before and after pairs for each are in
 ### Steps
 
 1. Edit a file in place. For a PR, write `gh pr view <n> --json body -q .body`
-   to `draft.md` in the scratchpad and edit that.
+   to `draft.md` in the scratchpad and edit that. For more than five files,
+   split them into batches of about 10k to 20k words, one folder each where
+   possible, and give each batch to the `prose-reviewer` agent. Merge the
+   reports, then handle what crosses batches, such as a heading one batch
+   renamed that another links to.
 2. Scan for candidates and read each hit in context, because a hit is a
    candidate and not a verdict. `<file>` is the file or `draft.md`.
 
@@ -138,7 +145,8 @@ followed by what to write instead. Real before and after pairs for each are in
 5. For a PR, run `gh pr edit <n> --body-file draft.md`, then diff `gh pr view`
    against the draft to confirm it landed.
 6. Report the fixes grouped by pattern. List separately each sentence whose
-   claim shifted and each hit you kept, with the reason.
+   claim shifted and each hit you kept, with the reason. Report a pattern that
+   recurs across files once, with a count and two or three line references.
 
 <!-- vale Global.VerbNo = NO -->
 <!-- vale Global.NotClause = NO -->
@@ -169,6 +177,8 @@ followed by what to write instead. Real before and after pairs for each are in
   repo's PR template or an RFC template, and compare. A heading that comes from
   the template stays unchanged, as in "Risk and how to revert" in a PR
   description or "Why this matters to the customer" in an RFC.
+- A renamed heading breaks every link to it. Grep for `#Heading` anchors and
+  `[[Note#Heading]]` links first, and keep a heading that other files link to.
 - A PR description gives each independent change its own bullet and describes
   dependent changes in a paragraph, as `github:update-pr-description` writes
   it. Keep those bullets, and convert only a list that splits one line of
