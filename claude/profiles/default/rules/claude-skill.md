@@ -42,8 +42,8 @@ when_to_use: >-
 
 ## Body
 
-- Spend the body on gotchas. Conventions are derivable from the code, but
-  gotchas are what justify the skill.
+- Spend the body on gotchas. They justify the skill, because conventions are
+  derivable from the code.
 - Put a conformant example in `examples/` instead of a paragraph describing the
   shape.
 - Inline shell with `!` injects real state. Prefer `!git diff HEAD` over "look
