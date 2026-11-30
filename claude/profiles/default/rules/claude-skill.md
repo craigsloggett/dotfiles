@@ -13,6 +13,7 @@ paths:
 | `description`              | Required. What the skill does, in a sentence or two. Leave out the triggers. |
 | `when_to_use`              | When to invoke. Claude reads it for relevance. Omit if model invocation off. |
 | `arguments`                | Positional argument names (string or list) enabling `$name` substitution.    |
+| `argument-hint`            | Usage shown in the `/` menu. Add one when the input is free-form.            |
 | `disable-model-invocation` | `true` for side-effecting skills only. Leave off read-only ones to auto-run. |
 | `allowed-tools`            | The smallest set the skill needs.                                            |
 
