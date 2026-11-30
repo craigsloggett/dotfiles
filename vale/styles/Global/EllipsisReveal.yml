@@ -5,5 +5,5 @@ vocab: false
 raw:
   - (?:\w+n['’]t|\bnever|\bnot)\b[^.!?;:]{1,80}\.\s+
   - '[A-Z][^.!?;:]{0,80}'
-  - (?<!\b(?:it|they|he|she|we|you|I|there|one|so))
+  - (?<!\b(?:it|they|he|she|we|you|I|there|one|so|to|as))
   - \s(?:is|are|was|were|does|did|do|has|have|had)\.
