@@ -1,0 +1,9 @@
+extends: existence
+message: Check '%s' for a denial then a reveal. State the point directly.
+level: warning
+vocab: false
+raw:
+  - (?:\w+n['’]t|\bnever|\bnot)\b[^.!?;:]{1,80}\.\s+
+  - '[A-Z][^.!?;:]{0,80}'
+  - (?<!\b(?:it|they|he|she|we|you|I|there|one|so))
+  - \s(?:is|are|was|were|does|did|do|has|have|had)\.
