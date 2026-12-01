@@ -12,7 +12,7 @@ require("lint").linters_by_ft = {
   markdown = { "rumdl", "vale" },
   sh = { "shellcheck", "vale" },
   swift = { "swiftlint" },
-  yaml = { "yamllint" }
+  yaml = { "yamllint", "vale" }
 }
 
 require("lint").linters.rumdl.stream = "stdout"
