@@ -31,6 +31,7 @@ for type in \
   markdown \
   prose \
   python \
+  rust \
   shell \
   swift \
   terraform \
