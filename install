@@ -530,12 +530,24 @@ configure_claude() (
   done
 )
 
-configure_rustup() {
+configure_rustup() (
   migrate "${HOME}/.rustup" "${RUSTUP_HOME}"
-}
+
+  if ! rustup toolchain list | grep -q '^stable-'; then
+    rustup toolchain install stable ||
+      conflict "rustup could not install the stable toolchain, run install again when online."
+  fi
+
+  for component in rust-analyzer rust-src; do
+    ! rustup component list --toolchain stable --installed 2>/dev/null | grep -q "^${component}" || continue
+    rustup component add --toolchain stable "${component}" ||
+      conflict "rustup could not add ${component}, run install again when online."
+  done
+)
 
 configure_cargo() {
   migrate "${HOME}/.cargo" "${CARGO_HOME}"
+  make_dirs "${CARGO_HOME}/bin"
 }
 
 configure_npm() {
