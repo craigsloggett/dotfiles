@@ -5,6 +5,7 @@ local parsers = {
   "json",
   "go",
   "python",
+  "rust",
   "swift",
   "terraform",
   "yaml",

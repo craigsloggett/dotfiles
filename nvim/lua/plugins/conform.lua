@@ -11,6 +11,7 @@ require("conform").setup({
     json = { "jq" },
     markdown = { "rumdl" },
     python = { "ruff_fix", "ruff_organize_imports", "ruff_format" },
+    rust = { "rustfmt" },
     sh = { "shfmt" },
     swift = { "swiftformat" },
     yaml = { "yamlfmt" }

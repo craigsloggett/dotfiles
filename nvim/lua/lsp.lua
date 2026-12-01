@@ -9,6 +9,7 @@ vim.lsp.enable({
   "gopls",
   "lua_ls",
   "ruff",
+  "rust_analyzer",
   "sourcekit",
   "terraformls",
   "tflint",
