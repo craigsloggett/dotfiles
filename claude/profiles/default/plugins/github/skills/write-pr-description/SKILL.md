@@ -63,8 +63,10 @@ The files this branch changes, against that base:
      `gh pr create --base <base> --title "<title>" --body-file draft.md`. Use
      the title the caller passes, or derive a conventional-commit subject from
      the change.
-7. Diff `gh pr view <number> --json body --jq .body` against the draft to
-   confirm it landed, then report the URL.
+7. Diff `gh pr view --json body --jq .body` against the draft to confirm
+   it landed, then report the URL from `gh pr view --json url --jq .url`. Both
+   commands find the current branch's PR, new or existing. Add the number when
+   the user named a different PR in step 1.
 
 ## Rules
 
