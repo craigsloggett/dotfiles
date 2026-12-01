@@ -25,6 +25,23 @@
         ],
         "matcher": "Bash|Edit|Write"
       }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "\"${CLAUDE_CONFIG_DIR}\"/hooks/pr-body.sh",
+            "if": "Bash(gh pr create *)",
+            "type": "command"
+          },
+          {
+            "command": "\"${CLAUDE_CONFIG_DIR}\"/hooks/pr-body.sh",
+            "if": "Bash(gh pr edit *)",
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash"
+      }
     ]
   },
   "model": "opus",

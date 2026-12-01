@@ -5,7 +5,8 @@ description: >-
   request.
 when_to_use: >-
   Use when the user wants a PR opened from uncommitted changes, for a repo whose
-  default branch requires PRs.
+  default branch requires PRs. For a branch whose changes are already
+  committed, use write-pr-description.
 arguments:
   - dir
   - branch
@@ -28,15 +29,14 @@ Work in `<dir>` (the local clone, or the current directory when blank).
 
 1. If `git -C <dir> status --porcelain` is empty, report that the working tree
    is clean and stop.
-2. Branch: `git -C <dir> checkout -b <branch>` (carries the uncommitted changes
-   onto it).
-3. Stage and commit signed: `git -C <dir> add -A` then
+2. Create the branch with `git -C <dir> checkout -b <branch>`. The uncommitted
+   changes carry over to it.
+3. Stage everything with `git -C <dir> add -A`, then commit signed with
    `git -C <dir> commit -S -m "<title>"`. If signing fails, hand back to the
    user to unlock the GPG key. Do not commit unsigned.
-4. Push: `git -C <dir> push -u origin <branch>`.
-5. Open the PR: `gh pr create --title "<title>" --body "<brief summary>"` (run
-   from `<dir>`, and pass a body so it does not open an editor). Then invoke
-   `update-pr-description` on the new PR for a declarative body.
+4. Push with `git -C <dir> push -u origin <branch>`.
+5. Invoke `write-pr-description` with `<dir>` and `<title>`. It drafts and
+   checks the body, then opens the PR with it.
 6. Report the PR URL and leave the branch checked out with a clean tree.
 
 ## Rules
