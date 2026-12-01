@@ -13,6 +13,7 @@ Headscale
 Kustomizations?
 Lerna
 OData
+[Rr]edpanda
 Rsbuild
 Rstest
 Syncthing
