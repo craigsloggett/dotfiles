@@ -2,7 +2,7 @@
 #
 # hooks/prose.sh
 #
-# Lint the prose in the Markdown, Go, shell, and YAML files among the given
+# Lint the prose in the Markdown, Go, Rust, shell, and YAML files among the given
 # paths. Only an error-level alert fails the check.
 
 set -euf
@@ -29,7 +29,7 @@ for file in "$@"; do
   shift
 
   case ${file} in
-    *.md | *.go | *.yml | *.yaml) ;;
+    *.md | *.go | *.rs | *.yml | *.yaml) ;;
     *) continue ;;
   esac
 

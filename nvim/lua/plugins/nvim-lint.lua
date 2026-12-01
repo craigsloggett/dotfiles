@@ -10,6 +10,7 @@ require("lint").linters_by_ft = {
   go = { "golangcilint", "vale" },
   json = { "jq" },
   markdown = { "rumdl", "vale" },
+  rust = { "vale" },
   sh = { "shellcheck", "vale" },
   swift = { "swiftlint" },
   yaml = { "yamllint", "vale" }
