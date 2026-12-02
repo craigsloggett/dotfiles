@@ -2,6 +2,7 @@ extends: write-good.Weasel
 level: warning
 tokens+:
   - absolutely
+  - among others
   - definitely
   - especially
   - fortunately
