@@ -554,6 +554,10 @@ configure_cargo() {
   make_dirs "${CARGO_HOME}/bin"
 }
 
+configure_cargo_deny() {
+  symlink "${dotfiles}/cargo-deny" "${XDG_CONFIG_HOME}/cargo-deny"
+}
+
 configure_npm() {
   symlink "${dotfiles}/npm" "${XDG_CONFIG_HOME}/npm"
   remove "${HOME}/.npm"
@@ -753,6 +757,7 @@ main() {
     bun \
     bundle \
     cargo \
+    cargo-deny \
     claude \
     codex \
     colima \
