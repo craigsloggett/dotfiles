@@ -13,41 +13,56 @@ for utility in cargo cargo-deny; do
 done
 
 # Search the way cargo-deny does, from the manifest's directory upwards.
-has_config() (
+find_config() (
   directory="${1:?a directory is required}"
+  global="${XDG_CONFIG_HOME:-${HOME}/.config}/cargo-deny/deny.toml"
 
   while :; do
     for name in deny.toml .deny.toml .cargo/deny.toml .config/deny.toml; do
-      [ ! -f "${directory}/${name}" ] || return 0
+      if [ -f "${directory}/${name}" ]; then
+        printf '%s\n' "${directory}/${name}"
+        return 0
+      fi
     done
 
-    [ "${directory}" != / ] || return 1
+    [ "${directory}" != / ] || break
     directory="$(dirname "${directory}")"
   done
+
+  [ -f "${global}" ] || return 1
+  printf '%s\n' "${global}"
 )
 
-global="${XDG_CONFIG_HOME:-${HOME}/.config}/cargo-deny/deny.toml"
-manifests=''
-
 for file in "$@"; do
-  case ${file##*/} in
-    Cargo.toml | Cargo.lock | deny.toml | .deny.toml) ;;
+  shift
+
+  case ${file} in
+    Cargo.toml | */Cargo.toml | Cargo.lock | */Cargo.lock) ;;
+    deny.toml | */deny.toml | .deny.toml | */.deny.toml) ;;
     *) continue ;;
   esac
 
   [ -f "${file}" ] || continue
 
-  manifest="$(cd "$(dirname "${file}")" && cargo locate-project --workspace --message-format plain 2>/dev/null)" || continue
-  manifests="${manifests}${manifest}
+  set -- "$@" "${file}"
+done
+
+[ "$#" -gt 0 ] || exit 0
+
+manifests=''
+
+for file in "$@"; do
+  if manifest="$(cd "$(dirname "${file}")" && cargo locate-project --workspace --message-format plain 2>/dev/null)"; then
+    manifests="${manifests}${manifest}
 "
+  fi
 done
 
 IFS='
 '
 
 for manifest in $(printf '%s' "${manifests}" | sort -u); do
-  set -- --log-level error --manifest-path "${manifest}" --workspace
-  has_config "${manifest%/*}" || set -- "$@" --config "${global}"
+  config="$(find_config "${manifest%/*}")" || continue
 
-  cargo deny "$@" check >&2 || exit 2
+  cargo deny --log-level error --manifest-path "${manifest}" --workspace --config "${config}" check >&2 || exit 2
 done
