@@ -44,13 +44,21 @@
       }
     ]
   },
-  "model": "opus",
+  "model": "claude-fable-5-2[1m]",
   "modelSettings": {
     "claude-fable-5-2": {
+      "autoCompactWindow": 1000000,
       "effortLevel": "medium"
     },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
     "claude-opus-5-5": {
+      "autoCompactWindow": 1000000,
       "effortLevel": "medium"
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
     }
   },
   "outputStyle": "default",
