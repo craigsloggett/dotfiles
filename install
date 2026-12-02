@@ -421,6 +421,10 @@ configure_ty() {
   symlink "${dotfiles}/ty" "${XDG_CONFIG_HOME}/ty"
 }
 
+configure_tombi() {
+  symlink "${dotfiles}/tombi" "${XDG_CONFIG_HOME}/tombi"
+}
+
 configure_ast_grep() {
   symlink "${dotfiles}/ast-grep" "${XDG_CONFIG_HOME}/ast-grep"
 }
@@ -781,6 +785,7 @@ main() {
     syncthing \
     terraform \
     tflint \
+    tombi \
     ty \
     vale \
     vim \
