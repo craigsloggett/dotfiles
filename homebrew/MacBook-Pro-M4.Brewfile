@@ -3,8 +3,10 @@ tap "lucassabreu/tap", trusted: true
 tap "terraform-linters/tap", trusted: true
 
 brew "actionlint"
+brew "ast-grep"
 brew "awscli"
 brew "bazelisk"
+brew "cargo-deny"
 brew "container"
 brew "gh"
 brew "git"
@@ -29,6 +31,7 @@ brew "swiftformat"
 brew "swiftlint"
 brew "syncthing", start_service: true
 brew "terraform-docs"
+brew "tombi"
 brew "tree-sitter-cli"
 brew "ty"
 brew "uv"
