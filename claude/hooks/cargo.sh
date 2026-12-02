@@ -1,0 +1,53 @@
+#!/bin/sh
+#
+# hooks/cargo.sh
+#
+# Check the dependency graph of each Cargo workspace whose manifest,
+# lockfile, or cargo-deny config is among the given paths. A workspace
+# without a config of its own is checked against the global one.
+
+set -euf
+
+for utility in cargo cargo-deny; do
+  command -v "${utility}" >/dev/null 2>&1 || exit 0
+done
+
+# Search the way cargo-deny does, from the manifest's directory upwards.
+has_config() (
+  directory="${1:?a directory is required}"
+
+  while :; do
+    for name in deny.toml .deny.toml .cargo/deny.toml .config/deny.toml; do
+      [ ! -f "${directory}/${name}" ] || return 0
+    done
+
+    [ "${directory}" != / ] || return 1
+    directory="$(dirname "${directory}")"
+  done
+)
+
+global="${XDG_CONFIG_HOME:-${HOME}/.config}/cargo-deny/deny.toml"
+manifests=''
+
+for file in "$@"; do
+  case ${file##*/} in
+    Cargo.toml | Cargo.lock | deny.toml | .deny.toml) ;;
+    *) continue ;;
+  esac
+
+  [ -f "${file}" ] || continue
+
+  manifest="$(cd "$(dirname "${file}")" && cargo locate-project --workspace --message-format plain 2>/dev/null)" || continue
+  manifests="${manifests}${manifest}
+"
+done
+
+IFS='
+'
+
+for manifest in $(printf '%s' "${manifests}" | sort -u); do
+  set -- --log-level error --manifest-path "${manifest}" --workspace
+  has_config "${manifest%/*}" || set -- "$@" --config "${global}"
+
+  cargo deny "$@" check >&2 || exit 2
+done

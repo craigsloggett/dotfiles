@@ -26,6 +26,8 @@ changed="$({
 
 status=0
 for type in \
+  ast-grep \
+  cargo \
   go \
   json \
   markdown \
@@ -35,6 +37,7 @@ for type in \
   shell \
   swift \
   terraform \
+  toml \
   yaml; do
   printf '%s\n' "${changed}" | tr '\n' '\0' | xargs -0 "${0%/*}/${type}.sh" || status=2
 done
