@@ -44,10 +44,7 @@ select = [
   "W",
   "YTT"
 ]
-ignore = [
-  "D1",
-  "PLR2004"
-]
+ignore = ["D1", "PLR2004"]
 
 [lint.per-file-ignores]
 "test_*.py" = ["PLR0915"]
