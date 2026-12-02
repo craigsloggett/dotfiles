@@ -14,5 +14,6 @@ vim.lsp.enable({
   "sourcekit",
   "terraformls",
   "tflint",
+  "tombi",
   "ty"
 })

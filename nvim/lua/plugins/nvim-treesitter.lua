@@ -8,6 +8,7 @@ local parsers = {
   "rust",
   "swift",
   "terraform",
+  "toml",
   "yaml",
   "zsh"
 }
