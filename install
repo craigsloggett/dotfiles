@@ -421,6 +421,10 @@ configure_ty() {
   symlink "${dotfiles}/ty" "${XDG_CONFIG_HOME}/ty"
 }
 
+configure_ast_grep() {
+  symlink "${dotfiles}/ast-grep" "${XDG_CONFIG_HOME}/ast-grep"
+}
+
 configure_bundle() {
   migrate "${HOME}/.bundle/cache" "${BUNDLE_USER_CACHE}"
   migrate "${HOME}/.bundle/config" "${BUNDLE_USER_CONFIG}"
@@ -742,6 +746,7 @@ main() {
   configure_editorconfig
 
   for tool in \
+    ast-grep \
     aws \
     az \
     bazelisk \
