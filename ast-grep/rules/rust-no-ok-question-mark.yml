@@ -1,0 +1,9 @@
+id: rust-no-ok-question-mark
+language: rust
+severity: error
+message: Do not discard an error with `.ok()?`.
+note: |
+  `.ok()?` turns every failure into `None` and loses its cause. Return a
+  `Result` and propagate the error with `?`, or handle it where it occurs.
+rule:
+  pattern: $RESULT.ok()?
