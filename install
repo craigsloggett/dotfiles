@@ -558,6 +558,10 @@ configure_cargo() {
   make_dirs "${CARGO_HOME}/bin"
 }
 
+configure_cargo_clippy() {
+  symlink "${dotfiles}/clippy" "${XDG_CONFIG_HOME}/clippy"
+}
+
 configure_cargo_deny() {
   symlink "${dotfiles}/cargo-deny" "${XDG_CONFIG_HOME}/cargo-deny"
 }
@@ -761,6 +765,7 @@ main() {
     bun \
     bundle \
     cargo \
+    cargo-clippy \
     cargo-deny \
     claude \
     codex \
