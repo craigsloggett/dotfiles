@@ -566,6 +566,13 @@ configure_cargo_deny() {
   symlink "${dotfiles}/cargo-deny" "${XDG_CONFIG_HOME}/cargo-deny"
 }
 
+configure_rustfmt() {
+  symlink "${dotfiles}/rustfmt" "${XDG_CONFIG_HOME}/rustfmt"
+
+  [ -d "${HOME}/Library/Application Support" ] || return 0
+  symlink "${XDG_CONFIG_HOME}/rustfmt" "${HOME}/Library/Application Support/rustfmt"
+}
+
 configure_npm() {
   symlink "${dotfiles}/npm" "${XDG_CONFIG_HOME}/npm"
   remove "${HOME}/.npm"
@@ -786,6 +793,7 @@ main() {
     python3 \
     ruff \
     rumdl \
+    rustfmt \
     rustup \
     syncthing \
     terraform \
