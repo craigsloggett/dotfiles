@@ -37,6 +37,7 @@ brew "tree-sitter-cli"
 brew "ty"
 brew "uv"
 brew "vale"
+brew "xcodegen"
 brew "yamlfmt"
 brew "yamllint"
 brew "ykman"
@@ -62,3 +63,4 @@ cask "terraform-linters/tap/tflint", trusted: true
 cask "utm"
 
 mas "WireGuard", id: 1451685025
+mas "Xcode", id: 497799835
