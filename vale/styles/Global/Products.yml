@@ -11,5 +11,17 @@ tokens:
   - bash
   - docker
   - git
+  - goreleaser
+  - gpg
+  - kubebuilder
+  - kustomize
+  - semgrep
+  - shellcheck
+  - ssh
+  - staticcheck
+  - swiftformat
+  - swiftlint
   - terraform
+  - tflint
   - vale
+  - zsh
