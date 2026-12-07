@@ -55,8 +55,8 @@ itself (`git diff <range>`, `git show`) to see what changed.
 ## 3. Layer 2 - Sibling Consistency
 
 Find patterns the diff applies in one place and check whether it applies them
-uniformly everywhere it should, within the handed scope only. Look for, among
-others:
+uniformly everywhere it should, within the handed scope only. Look for at least
+these gaps:
 - a rename done in one file but not another that references the old name,
 - a header, import, license, or helper added to some new files of a kind but not
   all,

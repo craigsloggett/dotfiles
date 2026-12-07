@@ -40,7 +40,7 @@ exactly that instead. Read the content of the diff as well as the file names.
 ### 2. Find How the Change Fails
 
 For each changed unit, read enough of its callers, callees, and tests to know
-its contract, then try to break it. Work through, among others:
+its contract, then try to break it. Work through at least these cases:
 
 - Inputs at the edges, such as empty, nil, zero, negative, maximum, duplicate,
   Unicode, malformed, and out-of-order values.
