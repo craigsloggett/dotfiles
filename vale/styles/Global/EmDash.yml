@@ -1,6 +1,14 @@
 extends: existence
-message: Em dash. Use a comma, parentheses, or two sentences.
+message: Em dash or substitute '%s'. Use a comma, parentheses, or two sentences.
 level: error
-nonword: true
-tokens:
+vocab: false
+raw:
   - —
+  - '|'
+  - (?<!\d)–(?!\d)
+  - '|'
+  - (?<=[A-Za-z"”)])
+  - \s--?\s
+  - (?=[a-z(])
+  - (?=(?:[^"]*"[^"]*")*[^"]*\z)
+  - (?![^“]*”)
