@@ -1,11 +1,7 @@
 extends: existence
-message: Capitalize the product name '%s'.
+message: Product '%s' in lower case. Write the product name, or format it as code if it is the command.
 level: error
 vocab: false
-action:
-  name: edit
-  params:
-    - capitalize
 append: true
 raw:
   - (?![/`@-])

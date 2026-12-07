@@ -2,6 +2,10 @@ extends: existence
 message: Throat-clearing '%s'. Delete it.
 level: error
 ignorecase: true
+append: true
+raw:
+  - (?![/`@-])
+  - (?!\.\w)
 tokens:
   - a few things that should help
   - here['’]s the thing

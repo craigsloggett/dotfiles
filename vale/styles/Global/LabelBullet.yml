@@ -1,5 +1,5 @@
 extends: existence
-message: Bullet lead '%s' may be a label. Fold it into the next sentence.
+message: Bullet lead '%s' looks like a label. Fold it into the next sentence.
 level: suggestion
 vocab: false
 scope: text & doc(ul > li)
