@@ -2,7 +2,7 @@ tap "hashicorp/tap", trusted: true
 
 brew "git"
 brew "gnupg"
-brew "hashicorp/tap/terraform", trusted: true
+brew "hashicorp/tap/terraform", trusted: true, pin: true
 brew "jq"
 brew "neovim"
 brew "openssh"
