@@ -45,7 +45,7 @@
       }
     ]
   },
-  "model": "opus",
+  "model": "fable",
   "modelSettings": {
     "claude-fable-5-2": {
       "autoCompactWindow": 1000000,
