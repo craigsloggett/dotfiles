@@ -720,9 +720,18 @@ configure_ty() (
 
 configure_vale() (
   link_config "${dotfiles}/vale" "${XDG_CONFIG_HOME}/vale"
-  link_into "${dotfiles}/vale/vocabularies/Global" "${XDG_DATA_HOME}/vale/styles/config/vocabularies/Global"
-  link_into "${dotfiles}/vale/styles/Global" "${XDG_DATA_HOME}/vale/styles/Global"
-  link_into "${dotfiles}/vale/views" "${XDG_DATA_HOME}/vale/styles/config/views"
+
+  for link in \
+    "${XDG_DATA_HOME}/vale/styles/Global" \
+    "${XDG_DATA_HOME}/vale/styles/config/views" \
+    "${XDG_DATA_HOME}/vale/styles/config/vocabularies/Global"; do
+    if [ -L "${link}" ]; then
+      rm "${link}"
+      printf '%s\n' "Removed ${link}."
+    fi
+  done
+
+  link_into "${dotfiles}/vale/vocabularies/Local" "${XDG_DATA_HOME}/vale/styles/config/vocabularies/Local"
   vale --config "${XDG_CONFIG_HOME}/vale/.vale.ini" sync >/dev/null 2>&1 ||
     conflict "Vale could not sync its packages, run install again when online."
 )

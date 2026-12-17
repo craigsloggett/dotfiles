@@ -149,9 +149,9 @@ followed by what to write instead. Real before and after pairs for each are in
    claim shifted and each hit you kept, with the reason. Report a pattern that
    recurs across files once, with a count and two or three line references.
 
-<!-- vale Global.VerbNo = NO -->
-<!-- vale Global.NotClause = NO -->
-<!-- vale Global.Semicolon = NO -->
+<!-- vale Plain.VerbNo = NO -->
+<!-- vale Plain.NotClause = NO -->
+<!-- vale Plain.Semicolon = NO -->
 ### Gotchas
 
 - Do not replace a removed pattern with its nearest equivalent. Fragment list
@@ -193,6 +193,6 @@ followed by what to write instead. Real before and after pairs for each are in
   `review:reduce-comments`.
 - Write the report as prose too, in plain sentences without bold-label
   bullets.
-<!-- vale Global.VerbNo = YES -->
-<!-- vale Global.NotClause = YES -->
-<!-- vale Global.Semicolon = YES -->
+<!-- vale Plain.VerbNo = YES -->
+<!-- vale Plain.NotClause = YES -->
+<!-- vale Plain.Semicolon = YES -->
