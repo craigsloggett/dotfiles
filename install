@@ -772,9 +772,11 @@ github_authenticates() (
 )
 
 configure_ssh() (
-  remote="git@github.com:${repo}.git"
-
   link_into "${dotfiles}/ssh/config" "${HOME}/.ssh/config"
+)
+
+set_dotfiles_remote() (
+  remote="git@github.com:${repo}.git"
 
   [ "$(git -C "${dotfiles}" remote get-url origin)" != "${remote}" ] || return 0
 
@@ -850,6 +852,7 @@ main() {
 
   configure_macos
   configure_ssh
+  set_dotfiles_remote
 
   if [ -s "${conflicts}" ]; then
     printf '\n%s\n' "Resolve these by hand:" >&2
