@@ -573,6 +573,18 @@ configure_rustfmt() {
   symlink "${XDG_CONFIG_HOME}/rustfmt" "${HOME}/Library/Application Support/rustfmt"
 }
 
+configure_swift() {
+  for entry in "${HOME}"/.swiftpm/*; do
+    if [ -L "${entry}" ]; then
+      remove "${entry}"
+    else
+      migrate "${entry}" "${XDG_CONFIG_HOME}/swiftpm/${entry##*/}"
+    fi
+  done
+
+  remove_empty "${HOME}/.swiftpm"
+}
+
 configure_npm() {
   symlink "${dotfiles}/npm" "${XDG_CONFIG_HOME}/npm"
   remove "${HOME}/.npm"
@@ -795,6 +807,7 @@ main() {
     rumdl \
     rustfmt \
     rustup \
+    swift \
     syncthing \
     terraform \
     tflint \
