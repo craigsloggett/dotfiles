@@ -802,7 +802,7 @@ main() {
   configure_host
   configure_homebrew
   pull_ssh_keys
-  configure_zsh
+  ! command -v zsh >/dev/null || configure_zsh
   configure_editorconfig
 
   for tool in \
