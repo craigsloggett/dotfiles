@@ -805,7 +805,7 @@ main() {
 
   ! macos || configure_host
   ! macos || configure_homebrew
-  pull_ssh_keys
+  ! macos || pull_ssh_keys
   ! command -v zsh >/dev/null || configure_zsh
   configure_editorconfig
 
