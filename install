@@ -128,6 +128,10 @@ export ZDOTDIR="${XDG_CONFIG_HOME:-${HOME}/.config}/zsh"
 EOF
 )
 
+macos() {
+  [ "$(uname -s)" = Darwin ]
+}
+
 require_full_disk_access() {
   for dir in Safari Cookies Suggestions Messages; do
     if ls "${HOME}/Library/${dir}" >/dev/null 2>&1; then
@@ -794,7 +798,7 @@ main() {
   trap 'rm -f "${conflicts}"' EXIT
   trap 'exit 1' INT TERM HUP
 
-  require_full_disk_access
+  ! macos || require_full_disk_access
   ask_questions
   clone_dotfiles
   load_environment
@@ -851,7 +855,7 @@ main() {
     "configure_$(printf '%s' "${tool}" | tr - _)"
   done
 
-  configure_macos
+  ! macos || configure_macos
   ! command -v ssh >/dev/null || set_dotfiles_remote
 
   if [ -s "${conflicts}" ]; then
