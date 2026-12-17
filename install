@@ -598,6 +598,10 @@ configure_rustup() (
   done
 )
 
+configure_ssh() (
+  link_into "${dotfiles}/ssh/config" "${HOME}/.ssh/config"
+)
+
 configure_swift() (
   for entry in "${HOME}"/.swiftpm/*; do
     [ -L "${entry}" ] || migrate "${entry}" "${XDG_CONFIG_HOME}/swiftpm/${entry##*/}"
@@ -771,10 +775,6 @@ github_authenticates() (
   ssh -T -o StrictHostKeyChecking=accept-new git@github.com 2>&1 | grep -q 'successfully authenticated'
 )
 
-configure_ssh() (
-  link_into "${dotfiles}/ssh/config" "${HOME}/.ssh/config"
-)
-
 set_dotfiles_remote() (
   remote="git@github.com:${repo}.git"
 
@@ -836,6 +836,7 @@ main() {
     rumdl \
     rustfmt \
     rustup \
+    ssh \
     swift \
     syncthing \
     terraform \
@@ -851,8 +852,7 @@ main() {
   done
 
   configure_macos
-  configure_ssh
-  set_dotfiles_remote
+  ! command -v ssh >/dev/null || set_dotfiles_remote
 
   if [ -s "${conflicts}" ]; then
     printf '\n%s\n' "Resolve these by hand:" >&2
