@@ -326,107 +326,32 @@ configure_editorconfig() {
   symlink "${dotfiles}/editorconfig/.editorconfig" "${HOME}/.editorconfig"
 }
 
-configure_vim() {
-  symlink "${dotfiles}/vim" "${XDG_CONFIG_HOME}/vim"
-  migrate "${HOME}/.viminfo" "${XDG_STATE_HOME}/vim/viminfo"
-  make_dirs \
-    "${XDG_STATE_HOME}/vim" \
-    "${XDG_DATA_HOME}/vim/spell" \
-    "${XDG_DATA_HOME}/vim/view" \
-    "${XDG_CACHE_HOME}/vim/backup" \
-    "${XDG_CACHE_HOME}/vim/swap" \
-    "${XDG_CACHE_HOME}/vim/undo"
-}
-
-configure_nvim() {
-  symlink "${dotfiles}/nvim" "${XDG_CONFIG_HOME}/nvim"
-}
-
-signing_key() {
-  ssh_handle || ssh_agent_key
-}
-
-configure_git() (
-  personal="${XDG_CONFIG_HOME}/git/config-personal"
-
-  symlink "${dotfiles}/git" "${XDG_CONFIG_HOME}/git"
-  migrate "${HOME}/.gitconfig" "${personal}"
-
-  if [ -z "$(git config --file "${personal}" user.email)" ]; then
-    if [ -n "${email}" ]; then
-      git config --file "${personal}" user.email "${email}"
-      printf '%s\n' "Set user.email in ${personal}."
-    else
-      conflict "No Git email set, add user.email to ${personal}."
-    fi
-  fi
-
-  if [ -z "$(git config --file "${personal}" user.signingKey)" ]; then
-    if key="$(signing_key)"; then
-      git config --file "${personal}" user.signingKey "${key}"
-      printf '%s\n' "Set user.signingKey in ${personal}."
-    else
-      conflict "No SSH signing key found, add user.signingKey to ${personal}."
-    fi
-  fi
-)
-
-configure_gpg() (
-  migrate "${HOME}/.gnupg" "${XDG_DATA_HOME}/gnupg"
-  make_dirs "${XDG_DATA_HOME}/gnupg"
-  chmod 700 "${XDG_DATA_HOME}/gnupg"
-
-  for conf in gpg.conf gpg-agent.conf; do
-    symlink "${dotfiles}/gnupg/${conf}" "${XDG_DATA_HOME}/gnupg/${conf}"
-  done
-)
-
-configure_go() {
-  migrate "${HOME}/go" "${GOPATH}"
-  make_dirs "${GOBIN}"
-
-  for binary in "${GOPATH}"/bin/*; do
-    [ -e "${binary}" ] || continue
-    migrate "${binary}" "${GOBIN}/${binary##*/}"
-  done
-
-  remove_empty "${GOPATH}/bin"
-}
-
-configure_golangci_lint() {
-  symlink "${dotfiles}/golangci-lint" "${XDG_CONFIG_HOME}/golangci-lint"
-  migrate "${HOME}/Library/Caches/golangci-lint" "${GOLANGCI_LINT_CACHE}"
-}
-
-configure_pass() {
-  migrate "${HOME}/.password-store" "${PASSWORD_STORE_DIR}"
-}
-
-configure_less() {
-  migrate "${HOME}/.lesshst" "${LESSHISTFILE}"
-  make_dirs "${LESSHISTFILE%/*}"
-}
-
-configure_python3() {
-  migrate "${HOME}/.python_history" "${PYTHON_HISTORY}"
-  migrate "${HOME}/.matplotlib" "${MPLCONFIGDIR}"
-  make_dirs "${PYTHON_HISTORY%/*}"
-}
-
-configure_ruff() {
-  symlink "${dotfiles}/ruff" "${XDG_CONFIG_HOME}/ruff"
-}
-
-configure_ty() {
-  symlink "${dotfiles}/ty" "${XDG_CONFIG_HOME}/ty"
-}
-
-configure_tombi() {
-  symlink "${dotfiles}/tombi" "${XDG_CONFIG_HOME}/tombi"
-}
-
 configure_ast_grep() {
   symlink "${dotfiles}/ast-grep" "${XDG_CONFIG_HOME}/ast-grep"
+}
+
+configure_aws() {
+  migrate "${HOME}/.aws/config" "${AWS_CONFIG_FILE}"
+  migrate "${HOME}/.aws/credentials" "${AWS_SHARED_CREDENTIALS_FILE}"
+}
+
+configure_az() {
+  migrate "${HOME}/.azure" "${AZURE_CONFIG_DIR}"
+}
+
+configure_bazelisk() {
+  migrate "${HOME}/Library/Caches/bazelisk" "${BAZELISK_HOME}"
+}
+
+configure_bun() {
+  migrate "${HOME}/.bun" "${BUN_INSTALL}"
+  migrate "${HOME}/.bunfig.toml" "${XDG_CONFIG_HOME}/.bunfig.toml"
+  remove "${BUN_INSTALL}/install/cache"
+
+  for link in "${BUN_INSTALL}"/bin/*; do
+    [ -L "${link}" ] || continue
+    symlink "$(readlink -f "${link}")" "${BUN_INSTALL_BIN}/${link##*/}"
+  done
 }
 
 configure_bundle() {
@@ -436,56 +361,17 @@ configure_bundle() {
   remove_empty "${HOME}/.bundle"
 }
 
-configure_terraform() {
-  symlink "${dotfiles}/terraform" "${XDG_CONFIG_HOME}/terraform"
-  make_dirs "${XDG_CACHE_HOME}/terraform"
-  remove "${HOME}/.terraform.d/checkpoint_cache" "${HOME}/.terraform.d/checkpoint_signature"
-  remove_empty "${HOME}/.terraform.d"
+configure_cargo() {
+  migrate "${HOME}/.cargo" "${CARGO_HOME}"
+  make_dirs "${CARGO_HOME}/bin"
 }
 
-configure_tflint() (
-  symlink "${dotfiles}/tflint" "${XDG_CONFIG_HOME}/tflint"
-  migrate "${HOME}/.tflint.d" "${XDG_DATA_HOME}/tflint"
-  make_dirs "${XDG_DATA_HOME}/tflint"
-
-  directory="$(mktemp -d)"
-  tflint --chdir "${directory}" >/dev/null 2>&1 || tflint --chdir "${directory}" --init
-  rmdir "${directory}"
-  remove "${HOME}/.sigstore"
-)
-
-configure_yamllint() {
-  symlink "${dotfiles}/yamllint" "${XDG_CONFIG_HOME}/yamllint"
+configure_cargo_clippy() {
+  symlink "${dotfiles}/clippy" "${XDG_CONFIG_HOME}/clippy"
 }
 
-configure_yamlfmt() {
-  symlink "${dotfiles}/yamlfmt" "${XDG_CONFIG_HOME}/yamlfmt"
-}
-
-configure_rumdl() {
-  symlink "${dotfiles}/rumdl" "${XDG_CONFIG_HOME}/rumdl"
-}
-
-configure_vale() {
-  symlink "${dotfiles}/vale" "${XDG_CONFIG_HOME}/vale"
-  symlink "${dotfiles}/vale/vocabularies/Global" "${XDG_DATA_HOME}/vale/styles/config/vocabularies/Global"
-  symlink "${dotfiles}/vale/styles/Global" "${XDG_DATA_HOME}/vale/styles/Global"
-  symlink "${dotfiles}/vale/views" "${XDG_DATA_HOME}/vale/styles/config/views"
-  vale --config "${XDG_CONFIG_HOME}/vale/.vale.ini" sync >/dev/null 2>&1 ||
-    conflict "Vale could not sync its packages, run install again when online."
-}
-
-configure_gh() {
-  symlink "${dotfiles}/gh/config.yml" "${XDG_CONFIG_HOME}/gh/config.yml"
-}
-
-configure_ghostty() {
-  symlink "${dotfiles}/ghostty" "${XDG_CONFIG_HOME}/ghostty"
-  migrate "${HOME}/.terminfo" "${TERMINFO}"
-
-  for entry in /Applications/Ghostty.app/Contents/Resources/terminfo/*; do
-    symlink "${entry}" "${TERMINFO}/${entry##*/}"
-  done
+configure_cargo_deny() {
+  symlink "${dotfiles}/cargo-deny" "${XDG_CONFIG_HOME}/cargo-deny"
 }
 
 configure_claude() (
@@ -538,72 +424,9 @@ configure_claude() (
   done
 )
 
-configure_rustup() (
-  migrate "${HOME}/.rustup" "${RUSTUP_HOME}"
-
-  if ! rustup toolchain list | grep -q '^stable-'; then
-    rustup toolchain install stable ||
-      conflict "rustup could not install the stable toolchain, run install again when online."
-  fi
-
-  for component in rust-analyzer rust-src; do
-    ! rustup component list --toolchain stable --installed 2>/dev/null | grep -q "^${component}" || continue
-    rustup component add --toolchain stable "${component}" ||
-      conflict "rustup could not add ${component}, run install again when online."
-  done
-)
-
-configure_cargo() {
-  migrate "${HOME}/.cargo" "${CARGO_HOME}"
-  make_dirs "${CARGO_HOME}/bin"
-}
-
-configure_cargo_clippy() {
-  symlink "${dotfiles}/clippy" "${XDG_CONFIG_HOME}/clippy"
-}
-
-configure_cargo_deny() {
-  symlink "${dotfiles}/cargo-deny" "${XDG_CONFIG_HOME}/cargo-deny"
-}
-
-configure_rustfmt() {
-  symlink "${dotfiles}/rustfmt" "${XDG_CONFIG_HOME}/rustfmt"
-
-  [ -d "${HOME}/Library/Application Support" ] || return 0
-  symlink "${XDG_CONFIG_HOME}/rustfmt" "${HOME}/Library/Application Support/rustfmt"
-}
-
-configure_swift() {
-  for entry in "${HOME}"/.swiftpm/*; do
-    if [ -L "${entry}" ]; then
-      remove "${entry}"
-    else
-      migrate "${entry}" "${XDG_CONFIG_HOME}/swiftpm/${entry##*/}"
-    fi
-  done
-
-  remove_empty "${HOME}/.swiftpm"
-}
-
-configure_npm() {
-  symlink "${dotfiles}/npm" "${XDG_CONFIG_HOME}/npm"
-  remove "${HOME}/.npm"
-}
-
-configure_bun() {
-  migrate "${HOME}/.bun" "${BUN_INSTALL}"
-  migrate "${HOME}/.bunfig.toml" "${XDG_CONFIG_HOME}/.bunfig.toml"
-  remove "${BUN_INSTALL}/install/cache"
-
-  for link in "${BUN_INSTALL}"/bin/*; do
-    [ -L "${link}" ] || continue
-    symlink "$(readlink -f "${link}")" "${BUN_INSTALL_BIN}/${link##*/}"
-  done
-}
-
-configure_docker() {
-  migrate "${HOME}/.docker" "${DOCKER_CONFIG}"
-  migrate "${DOCKER_CONFIG}/buildx" "${BUILDX_CONFIG}"
+configure_codex() {
+  migrate "${HOME}/.codex" "${CODEX_HOME}"
+  make_dirs "${CODEX_HOME}"
 }
 
 configure_colima() {
@@ -619,19 +442,6 @@ configure_colima() {
   migrate "${HOME}/.lima" "${LIMA_HOME}"
 }
 
-configure_aws() {
-  migrate "${HOME}/.aws/config" "${AWS_CONFIG_FILE}"
-  migrate "${HOME}/.aws/credentials" "${AWS_SHARED_CREDENTIALS_FILE}"
-}
-
-configure_az() {
-  migrate "${HOME}/.azure" "${AZURE_CONFIG_DIR}"
-}
-
-configure_bazelisk() {
-  migrate "${HOME}/Library/Caches/bazelisk" "${BAZELISK_HOME}"
-}
-
 configure_devtunnel() {
   migrate "${HOME}/Library/Application Support/DevTunnels" "${DEVTUNNELS_USER_STATE_DIR}"
   make_dirs "${DEVTUNNELS_USER_STATE_DIR}"
@@ -639,14 +449,149 @@ configure_devtunnel() {
   remove_empty "${HOME}/.net"
 }
 
+configure_docker() {
+  migrate "${HOME}/.docker" "${DOCKER_CONFIG}"
+  migrate "${DOCKER_CONFIG}/buildx" "${BUILDX_CONFIG}"
+}
+
+configure_gh() {
+  symlink "${dotfiles}/gh/config.yml" "${XDG_CONFIG_HOME}/gh/config.yml"
+}
+
+configure_ghostty() {
+  symlink "${dotfiles}/ghostty" "${XDG_CONFIG_HOME}/ghostty"
+  migrate "${HOME}/.terminfo" "${TERMINFO}"
+
+  for entry in /Applications/Ghostty.app/Contents/Resources/terminfo/*; do
+    symlink "${entry}" "${TERMINFO}/${entry##*/}"
+  done
+}
+
+signing_key() {
+  ssh_handle || ssh_agent_key
+}
+
+configure_git() (
+  personal="${XDG_CONFIG_HOME}/git/config-personal"
+
+  symlink "${dotfiles}/git" "${XDG_CONFIG_HOME}/git"
+  migrate "${HOME}/.gitconfig" "${personal}"
+
+  if [ -z "$(git config --file "${personal}" user.email)" ]; then
+    if [ -n "${email}" ]; then
+      git config --file "${personal}" user.email "${email}"
+      printf '%s\n' "Set user.email in ${personal}."
+    else
+      conflict "No Git email set, add user.email to ${personal}."
+    fi
+  fi
+
+  if [ -z "$(git config --file "${personal}" user.signingKey)" ]; then
+    if key="$(signing_key)"; then
+      git config --file "${personal}" user.signingKey "${key}"
+      printf '%s\n' "Set user.signingKey in ${personal}."
+    else
+      conflict "No SSH signing key found, add user.signingKey to ${personal}."
+    fi
+  fi
+)
+
+configure_go() {
+  migrate "${HOME}/go" "${GOPATH}"
+  make_dirs "${GOBIN}"
+
+  for binary in "${GOPATH}"/bin/*; do
+    [ -e "${binary}" ] || continue
+    migrate "${binary}" "${GOBIN}/${binary##*/}"
+  done
+
+  remove_empty "${GOPATH}/bin"
+}
+
+configure_golangci_lint() {
+  symlink "${dotfiles}/golangci-lint" "${XDG_CONFIG_HOME}/golangci-lint"
+  migrate "${HOME}/Library/Caches/golangci-lint" "${GOLANGCI_LINT_CACHE}"
+}
+
+configure_gpg() (
+  migrate "${HOME}/.gnupg" "${XDG_DATA_HOME}/gnupg"
+  make_dirs "${XDG_DATA_HOME}/gnupg"
+  chmod 700 "${XDG_DATA_HOME}/gnupg"
+
+  for conf in gpg.conf gpg-agent.conf; do
+    symlink "${dotfiles}/gnupg/${conf}" "${XDG_DATA_HOME}/gnupg/${conf}"
+  done
+)
+
 configure_kubectl() {
   migrate "${HOME}/.kube/config" "${KUBECONFIG}"
   make_dirs "${KUBECONFIG%/*}" "${KUBECACHEDIR}"
 }
 
-configure_codex() {
-  migrate "${HOME}/.codex" "${CODEX_HOME}"
-  make_dirs "${CODEX_HOME}"
+configure_less() {
+  migrate "${HOME}/.lesshst" "${LESSHISTFILE}"
+  make_dirs "${LESSHISTFILE%/*}"
+}
+
+configure_npm() {
+  symlink "${dotfiles}/npm" "${XDG_CONFIG_HOME}/npm"
+  remove "${HOME}/.npm"
+}
+
+configure_nvim() {
+  symlink "${dotfiles}/nvim" "${XDG_CONFIG_HOME}/nvim"
+}
+
+configure_pass() {
+  migrate "${HOME}/.password-store" "${PASSWORD_STORE_DIR}"
+}
+
+configure_python3() {
+  migrate "${HOME}/.python_history" "${PYTHON_HISTORY}"
+  migrate "${HOME}/.matplotlib" "${MPLCONFIGDIR}"
+  make_dirs "${PYTHON_HISTORY%/*}"
+}
+
+configure_ruff() {
+  symlink "${dotfiles}/ruff" "${XDG_CONFIG_HOME}/ruff"
+}
+
+configure_rumdl() {
+  symlink "${dotfiles}/rumdl" "${XDG_CONFIG_HOME}/rumdl"
+}
+
+configure_rustfmt() {
+  symlink "${dotfiles}/rustfmt" "${XDG_CONFIG_HOME}/rustfmt"
+
+  [ -d "${HOME}/Library/Application Support" ] || return 0
+  symlink "${XDG_CONFIG_HOME}/rustfmt" "${HOME}/Library/Application Support/rustfmt"
+}
+
+configure_rustup() (
+  migrate "${HOME}/.rustup" "${RUSTUP_HOME}"
+
+  if ! rustup toolchain list | grep -q '^stable-'; then
+    rustup toolchain install stable ||
+      conflict "rustup could not install the stable toolchain, run install again when online."
+  fi
+
+  for component in rust-analyzer rust-src; do
+    ! rustup component list --toolchain stable --installed 2>/dev/null | grep -q "^${component}" || continue
+    rustup component add --toolchain stable "${component}" ||
+      conflict "rustup could not add ${component}, run install again when online."
+  done
+)
+
+configure_swift() {
+  for entry in "${HOME}"/.swiftpm/*; do
+    if [ -L "${entry}" ]; then
+      remove "${entry}"
+    else
+      migrate "${entry}" "${XDG_CONFIG_HOME}/swiftpm/${entry##*/}"
+    fi
+  done
+
+  remove_empty "${HOME}/.swiftpm"
 }
 
 configure_syncthing() (
@@ -728,6 +673,61 @@ configure_syncthing() (
     done <"${dotfiles}/syncthing/devices"
   done <"${dotfiles}/syncthing/folders"
 )
+
+configure_terraform() {
+  symlink "${dotfiles}/terraform" "${XDG_CONFIG_HOME}/terraform"
+  make_dirs "${XDG_CACHE_HOME}/terraform"
+  remove "${HOME}/.terraform.d/checkpoint_cache" "${HOME}/.terraform.d/checkpoint_signature"
+  remove_empty "${HOME}/.terraform.d"
+}
+
+configure_tflint() (
+  symlink "${dotfiles}/tflint" "${XDG_CONFIG_HOME}/tflint"
+  migrate "${HOME}/.tflint.d" "${XDG_DATA_HOME}/tflint"
+  make_dirs "${XDG_DATA_HOME}/tflint"
+
+  directory="$(mktemp -d)"
+  tflint --chdir "${directory}" >/dev/null 2>&1 || tflint --chdir "${directory}" --init
+  rmdir "${directory}"
+  remove "${HOME}/.sigstore"
+)
+
+configure_tombi() {
+  symlink "${dotfiles}/tombi" "${XDG_CONFIG_HOME}/tombi"
+}
+
+configure_ty() {
+  symlink "${dotfiles}/ty" "${XDG_CONFIG_HOME}/ty"
+}
+
+configure_vale() {
+  symlink "${dotfiles}/vale" "${XDG_CONFIG_HOME}/vale"
+  symlink "${dotfiles}/vale/vocabularies/Global" "${XDG_DATA_HOME}/vale/styles/config/vocabularies/Global"
+  symlink "${dotfiles}/vale/styles/Global" "${XDG_DATA_HOME}/vale/styles/Global"
+  symlink "${dotfiles}/vale/views" "${XDG_DATA_HOME}/vale/styles/config/views"
+  vale --config "${XDG_CONFIG_HOME}/vale/.vale.ini" sync >/dev/null 2>&1 ||
+    conflict "Vale could not sync its packages, run install again when online."
+}
+
+configure_vim() {
+  symlink "${dotfiles}/vim" "${XDG_CONFIG_HOME}/vim"
+  migrate "${HOME}/.viminfo" "${XDG_STATE_HOME}/vim/viminfo"
+  make_dirs \
+    "${XDG_STATE_HOME}/vim" \
+    "${XDG_DATA_HOME}/vim/spell" \
+    "${XDG_DATA_HOME}/vim/view" \
+    "${XDG_CACHE_HOME}/vim/backup" \
+    "${XDG_CACHE_HOME}/vim/swap" \
+    "${XDG_CACHE_HOME}/vim/undo"
+}
+
+configure_yamlfmt() {
+  symlink "${dotfiles}/yamlfmt" "${XDG_CONFIG_HOME}/yamlfmt"
+}
+
+configure_yamllint() {
+  symlink "${dotfiles}/yamllint" "${XDG_CONFIG_HOME}/yamllint"
+}
 
 configure_macos() (
   errors="$(mktemp)"
