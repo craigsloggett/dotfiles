@@ -337,19 +337,23 @@ configure_ast_grep() (
 configure_aws() (
   migrate "${HOME}/.aws/config" "${AWS_CONFIG_FILE}"
   migrate "${HOME}/.aws/credentials" "${AWS_SHARED_CREDENTIALS_FILE}"
+  make_dirs "${AWS_CONFIG_FILE%/*}" "${AWS_SHARED_CREDENTIALS_FILE%/*}"
 )
 
 configure_az() (
   migrate "${HOME}/.azure" "${AZURE_CONFIG_DIR}"
+  make_dirs "${AZURE_CONFIG_DIR}"
 )
 
 configure_bazelisk() (
   migrate "${HOME}/Library/Caches/bazelisk" "${BAZELISK_HOME}"
+  make_dirs "${BAZELISK_HOME}"
 )
 
 configure_bun() (
   migrate "${HOME}/.bun" "${BUN_INSTALL}"
   migrate "${HOME}/.bunfig.toml" "${XDG_CONFIG_HOME}/.bunfig.toml"
+  make_dirs "${BUN_INSTALL}"
 
   for link in "${BUN_INSTALL}"/bin/*; do
     [ -L "${link}" ] || continue
@@ -363,6 +367,7 @@ configure_bundle() (
   migrate "${HOME}/.bundle/cache" "${BUNDLE_USER_CACHE}"
   migrate "${HOME}/.bundle/config" "${BUNDLE_USER_CONFIG}"
   migrate "${HOME}/.bundle/plugin" "${BUNDLE_USER_PLUGIN}"
+  make_dirs "${BUNDLE_USER_CACHE}" "${BUNDLE_USER_CONFIG%/*}" "${BUNDLE_USER_PLUGIN}"
   remove_empty "${HOME}/.bundle"
 )
 
@@ -445,6 +450,7 @@ configure_colima() (
   migrate "${HOME}/.colima" "${COLIMA_HOME}"
   migrate "${COLIMA_HOME}/_lima" "${LIMA_HOME}"
   migrate "${HOME}/.lima" "${LIMA_HOME}"
+  make_dirs "${COLIMA_HOME}" "${LIMA_HOME}"
 )
 
 configure_devtunnel() (
@@ -457,6 +463,7 @@ configure_devtunnel() (
 configure_docker() (
   migrate "${HOME}/.docker" "${DOCKER_CONFIG}"
   migrate "${DOCKER_CONFIG}/buildx" "${BUILDX_CONFIG}"
+  make_dirs "${DOCKER_CONFIG}" "${BUILDX_CONFIG}"
 )
 
 configure_gh() (
@@ -466,6 +473,7 @@ configure_gh() (
 configure_ghostty() (
   link_config "${dotfiles}/ghostty" "${XDG_CONFIG_HOME}/ghostty"
   migrate "${HOME}/.terminfo" "${TERMINFO}"
+  make_dirs "${TERMINFO}"
 
   for entry in /Applications/Ghostty.app/Contents/Resources/terminfo/*; do
     link_into "${entry}" "${TERMINFO}/${entry##*/}"
@@ -509,13 +517,14 @@ configure_go() (
     migrate "${binary}" "${GOBIN}/${binary##*/}"
   done
 
-  make_dirs "${GOBIN}"
+  make_dirs "${GOPATH}" "${GOBIN}"
   remove_empty "${GOPATH}/bin"
 )
 
 configure_golangci_lint() (
   link_config "${dotfiles}/golangci-lint" "${XDG_CONFIG_HOME}/golangci-lint"
   migrate "${HOME}/Library/Caches/golangci-lint" "${GOLANGCI_LINT_CACHE}"
+  make_dirs "${GOLANGCI_LINT_CACHE}"
 )
 
 configure_gpg() (
@@ -549,12 +558,13 @@ configure_nvim() (
 
 configure_pass() (
   migrate "${HOME}/.password-store" "${PASSWORD_STORE_DIR}"
+  make_dirs "${PASSWORD_STORE_DIR}"
 )
 
 configure_python3() (
   migrate "${HOME}/.python_history" "${PYTHON_HISTORY}"
   migrate "${HOME}/.matplotlib" "${MPLCONFIGDIR}"
-  make_dirs "${PYTHON_HISTORY%/*}"
+  make_dirs "${PYTHON_HISTORY%/*}" "${MPLCONFIGDIR}"
 )
 
 configure_ruff() (
@@ -574,6 +584,7 @@ configure_rustfmt() (
 
 configure_rustup() (
   migrate "${HOME}/.rustup" "${RUSTUP_HOME}"
+  make_dirs "${RUSTUP_HOME}"
 
   if ! rustup toolchain list | grep -q '^stable-'; then
     rustup toolchain install stable ||
@@ -591,6 +602,8 @@ configure_swift() (
   for entry in "${HOME}"/.swiftpm/*; do
     [ -L "${entry}" ] || migrate "${entry}" "${XDG_CONFIG_HOME}/swiftpm/${entry##*/}"
   done
+
+  make_dirs "${XDG_CONFIG_HOME}/swiftpm"
 
   for link in "${HOME}"/.swiftpm/*; do
     [ ! -L "${link}" ] || remove "${link}"
