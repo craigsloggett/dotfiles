@@ -174,7 +174,7 @@ ask_questions() {
   host_name=''
   email=''
 
-  if ! profile_linked; then
+  if macos && ! profile_linked; then
     computer_name="$(scutil --get ComputerName)"
     profiles="$(list_profiles)"
 
@@ -286,7 +286,7 @@ install_homebrew() (
 clone_dotfiles() (
   [ ! -d "${dotfiles}/.git" ] || return 0
 
-  install_homebrew
+  ! macos || install_homebrew
   git clone "https://github.com/${repo}.git" "${dotfiles}"
 )
 
@@ -803,8 +803,8 @@ main() {
   clone_dotfiles
   load_environment
 
-  configure_host
-  configure_homebrew
+  ! macos || configure_host
+  ! macos || configure_homebrew
   pull_ssh_keys
   ! command -v zsh >/dev/null || configure_zsh
   configure_editorconfig
