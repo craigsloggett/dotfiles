@@ -19,14 +19,14 @@ else
 fi
 readonly dotfiles
 
-conflict() {
+conflict() (
   printf '%s\n' "$*" >>"${conflicts}"
   printf '%s\n' "$*" >&2
-}
+)
 
-need_sudo() {
+need_sudo() (
   sudo -n -v 2>/dev/null || printf '%s\n' "$*"
-}
+)
 
 symlink() (
   source="${1:?a symlink source is required}"
@@ -45,14 +45,14 @@ symlink() (
   printf '%s\n' "Linked ${target} to ${source}."
 )
 
-make_dirs() {
+make_dirs() (
   for dir in "$@"; do
     if [ ! -d "${dir}" ]; then
       mkdir -p "${dir}"
       printf '%s\n' "Created ${dir}."
     fi
   done
-}
+)
 
 migrate() (
   source="${1:?a migration source is required}"
@@ -85,23 +85,23 @@ merge_history() (
   printf '%s\n' "Merged ${source} into ${target}."
 )
 
-remove() {
+remove() (
   for file in "$@"; do
     if [ -e "${file}" ]; then
       rm -rf "${file}"
       printf '%s\n' "Removed ${file}."
     fi
   done
-}
+)
 
-remove_empty() {
+remove_empty() (
   for dir in "$@"; do
     [ -d "${dir}" ] || continue
     [ -z "$(ls -A "${dir}")" ] || continue
     rmdir "${dir}"
     printf '%s\n' "Removed ${dir}."
   done
-}
+)
 
 ask() (
   prompt="${1:?a prompt is required}"
@@ -118,11 +118,11 @@ load_environment() {
   done
 }
 
-zshenv() {
+zshenv() (
   cat <<'EOF'
 export ZDOTDIR="${XDG_CONFIG_HOME:-${HOME}/.config}/zsh"
 EOF
-}
+)
 
 require_full_disk_access() {
   for dir in Safari Cookies Suggestions Messages; do
@@ -275,12 +275,12 @@ install_homebrew() (
   NONINTERACTIVE=1 /bin/bash -c "${installer}"
 )
 
-clone_dotfiles() {
+clone_dotfiles() (
   [ ! -d "${dotfiles}/.git" ] || return 0
 
   install_homebrew
   git clone "https://github.com/${repo}.git" "${dotfiles}"
-}
+)
 
 require_app_store() (
   brewfile="${XDG_CONFIG_HOME}/homebrew/Brewfile"
@@ -294,7 +294,7 @@ require_app_store() (
   ask 'Sign in to the App Store in the window that just opened, then press Enter' >/dev/null
 )
 
-configure_homebrew() {
+configure_homebrew() (
   install_homebrew
   symlink "${dotfiles}/homebrew/brew.env" "${XDG_CONFIG_HOME}/homebrew/brew.env"
 
@@ -307,9 +307,9 @@ configure_homebrew() {
   fi
 
   HOMEBREW_NO_AUTO_UPDATE=1 /opt/homebrew/bin/brew bundle cleanup --global --force
-}
+)
 
-configure_zsh() {
+configure_zsh() (
   if [ "$(cat /etc/zshenv 2>/dev/null)" != "$(zshenv)" ]; then
     need_sudo "Writing /etc/zshenv needs sudo access."
     zshenv | sudo tee /etc/zshenv >/dev/null
@@ -320,30 +320,30 @@ configure_zsh() {
   make_dirs "${XDG_STATE_HOME}/zsh" "${XDG_CACHE_HOME}/zsh"
   merge_history "${HOME}/.zsh_history" "${XDG_STATE_HOME}/zsh/history"
   remove "${HOME}/.zcompdump" "${HOME}/.zsh_sessions" "${HOME}/.zprofile" "${HOME}/.zshrc"
-}
+)
 
-configure_editorconfig() {
+configure_editorconfig() (
   symlink "${dotfiles}/editorconfig/.editorconfig" "${HOME}/.editorconfig"
-}
+)
 
-configure_ast_grep() {
+configure_ast_grep() (
   symlink "${dotfiles}/ast-grep" "${XDG_CONFIG_HOME}/ast-grep"
-}
+)
 
-configure_aws() {
+configure_aws() (
   migrate "${HOME}/.aws/config" "${AWS_CONFIG_FILE}"
   migrate "${HOME}/.aws/credentials" "${AWS_SHARED_CREDENTIALS_FILE}"
-}
+)
 
-configure_az() {
+configure_az() (
   migrate "${HOME}/.azure" "${AZURE_CONFIG_DIR}"
-}
+)
 
-configure_bazelisk() {
+configure_bazelisk() (
   migrate "${HOME}/Library/Caches/bazelisk" "${BAZELISK_HOME}"
-}
+)
 
-configure_bun() {
+configure_bun() (
   migrate "${HOME}/.bun" "${BUN_INSTALL}"
   migrate "${HOME}/.bunfig.toml" "${XDG_CONFIG_HOME}/.bunfig.toml"
   remove "${BUN_INSTALL}/install/cache"
@@ -352,27 +352,27 @@ configure_bun() {
     [ -L "${link}" ] || continue
     symlink "$(readlink -f "${link}")" "${BUN_INSTALL_BIN}/${link##*/}"
   done
-}
+)
 
-configure_bundle() {
+configure_bundle() (
   migrate "${HOME}/.bundle/cache" "${BUNDLE_USER_CACHE}"
   migrate "${HOME}/.bundle/config" "${BUNDLE_USER_CONFIG}"
   migrate "${HOME}/.bundle/plugin" "${BUNDLE_USER_PLUGIN}"
   remove_empty "${HOME}/.bundle"
-}
+)
 
-configure_cargo() {
+configure_cargo() (
   migrate "${HOME}/.cargo" "${CARGO_HOME}"
   make_dirs "${CARGO_HOME}/bin"
-}
+)
 
-configure_cargo_clippy() {
+configure_cargo_clippy() (
   symlink "${dotfiles}/clippy" "${XDG_CONFIG_HOME}/clippy"
-}
+)
 
-configure_cargo_deny() {
+configure_cargo_deny() (
   symlink "${dotfiles}/cargo-deny" "${XDG_CONFIG_HOME}/cargo-deny"
-}
+)
 
 configure_claude() (
   migrate "${HOME}/.claude" "${CLAUDE_CONFIG_DIR}"
@@ -424,12 +424,12 @@ configure_claude() (
   done
 )
 
-configure_codex() {
+configure_codex() (
   migrate "${HOME}/.codex" "${CODEX_HOME}"
   make_dirs "${CODEX_HOME}"
-}
+)
 
-configure_colima() {
+configure_colima() (
   if [ -e "${HOME}/.colima" ] || [ -e "${HOME}/.lima" ]; then
     if pgrep -q -x limactl; then
       conflict "Not moving ${HOME}/.colima or ${HOME}/.lima while a VM is running, stop it first."
@@ -440,36 +440,36 @@ configure_colima() {
   migrate "${HOME}/.colima" "${COLIMA_HOME}"
   migrate "${COLIMA_HOME}/_lima" "${LIMA_HOME}"
   migrate "${HOME}/.lima" "${LIMA_HOME}"
-}
+)
 
-configure_devtunnel() {
+configure_devtunnel() (
   migrate "${HOME}/Library/Application Support/DevTunnels" "${DEVTUNNELS_USER_STATE_DIR}"
   make_dirs "${DEVTUNNELS_USER_STATE_DIR}"
   remove "${HOME}/.net/osx-arm64-devtunnel"
   remove_empty "${HOME}/.net"
-}
+)
 
-configure_docker() {
+configure_docker() (
   migrate "${HOME}/.docker" "${DOCKER_CONFIG}"
   migrate "${DOCKER_CONFIG}/buildx" "${BUILDX_CONFIG}"
-}
+)
 
-configure_gh() {
+configure_gh() (
   symlink "${dotfiles}/gh/config.yml" "${XDG_CONFIG_HOME}/gh/config.yml"
-}
+)
 
-configure_ghostty() {
+configure_ghostty() (
   symlink "${dotfiles}/ghostty" "${XDG_CONFIG_HOME}/ghostty"
   migrate "${HOME}/.terminfo" "${TERMINFO}"
 
   for entry in /Applications/Ghostty.app/Contents/Resources/terminfo/*; do
     symlink "${entry}" "${TERMINFO}/${entry##*/}"
   done
-}
+)
 
-signing_key() {
+signing_key() (
   ssh_handle || ssh_agent_key
-}
+)
 
 configure_git() (
   personal="${XDG_CONFIG_HOME}/git/config-personal"
@@ -496,7 +496,7 @@ configure_git() (
   fi
 )
 
-configure_go() {
+configure_go() (
   migrate "${HOME}/go" "${GOPATH}"
   make_dirs "${GOBIN}"
 
@@ -506,12 +506,12 @@ configure_go() {
   done
 
   remove_empty "${GOPATH}/bin"
-}
+)
 
-configure_golangci_lint() {
+configure_golangci_lint() (
   symlink "${dotfiles}/golangci-lint" "${XDG_CONFIG_HOME}/golangci-lint"
   migrate "${HOME}/Library/Caches/golangci-lint" "${GOLANGCI_LINT_CACHE}"
-}
+)
 
 configure_gpg() (
   migrate "${HOME}/.gnupg" "${XDG_DATA_HOME}/gnupg"
@@ -523,49 +523,49 @@ configure_gpg() (
   done
 )
 
-configure_kubectl() {
+configure_kubectl() (
   migrate "${HOME}/.kube/config" "${KUBECONFIG}"
   make_dirs "${KUBECONFIG%/*}" "${KUBECACHEDIR}"
-}
+)
 
-configure_less() {
+configure_less() (
   migrate "${HOME}/.lesshst" "${LESSHISTFILE}"
   make_dirs "${LESSHISTFILE%/*}"
-}
+)
 
-configure_npm() {
+configure_npm() (
   symlink "${dotfiles}/npm" "${XDG_CONFIG_HOME}/npm"
   remove "${HOME}/.npm"
-}
+)
 
-configure_nvim() {
+configure_nvim() (
   symlink "${dotfiles}/nvim" "${XDG_CONFIG_HOME}/nvim"
-}
+)
 
-configure_pass() {
+configure_pass() (
   migrate "${HOME}/.password-store" "${PASSWORD_STORE_DIR}"
-}
+)
 
-configure_python3() {
+configure_python3() (
   migrate "${HOME}/.python_history" "${PYTHON_HISTORY}"
   migrate "${HOME}/.matplotlib" "${MPLCONFIGDIR}"
   make_dirs "${PYTHON_HISTORY%/*}"
-}
+)
 
-configure_ruff() {
+configure_ruff() (
   symlink "${dotfiles}/ruff" "${XDG_CONFIG_HOME}/ruff"
-}
+)
 
-configure_rumdl() {
+configure_rumdl() (
   symlink "${dotfiles}/rumdl" "${XDG_CONFIG_HOME}/rumdl"
-}
+)
 
-configure_rustfmt() {
+configure_rustfmt() (
   symlink "${dotfiles}/rustfmt" "${XDG_CONFIG_HOME}/rustfmt"
 
   [ -d "${HOME}/Library/Application Support" ] || return 0
   symlink "${XDG_CONFIG_HOME}/rustfmt" "${HOME}/Library/Application Support/rustfmt"
-}
+)
 
 configure_rustup() (
   migrate "${HOME}/.rustup" "${RUSTUP_HOME}"
@@ -582,7 +582,7 @@ configure_rustup() (
   done
 )
 
-configure_swift() {
+configure_swift() (
   for entry in "${HOME}"/.swiftpm/*; do
     if [ -L "${entry}" ]; then
       remove "${entry}"
@@ -592,7 +592,7 @@ configure_swift() {
   done
 
   remove_empty "${HOME}/.swiftpm"
-}
+)
 
 configure_syncthing() (
   env_file="${XDG_CONFIG_HOME}/homebrew/services/syncthing.env"
@@ -674,12 +674,12 @@ configure_syncthing() (
   done <"${dotfiles}/syncthing/folders"
 )
 
-configure_terraform() {
+configure_terraform() (
   symlink "${dotfiles}/terraform" "${XDG_CONFIG_HOME}/terraform"
   make_dirs "${XDG_CACHE_HOME}/terraform"
   remove "${HOME}/.terraform.d/checkpoint_cache" "${HOME}/.terraform.d/checkpoint_signature"
   remove_empty "${HOME}/.terraform.d"
-}
+)
 
 configure_tflint() (
   symlink "${dotfiles}/tflint" "${XDG_CONFIG_HOME}/tflint"
@@ -692,24 +692,24 @@ configure_tflint() (
   remove "${HOME}/.sigstore"
 )
 
-configure_tombi() {
+configure_tombi() (
   symlink "${dotfiles}/tombi" "${XDG_CONFIG_HOME}/tombi"
-}
+)
 
-configure_ty() {
+configure_ty() (
   symlink "${dotfiles}/ty" "${XDG_CONFIG_HOME}/ty"
-}
+)
 
-configure_vale() {
+configure_vale() (
   symlink "${dotfiles}/vale" "${XDG_CONFIG_HOME}/vale"
   symlink "${dotfiles}/vale/vocabularies/Global" "${XDG_DATA_HOME}/vale/styles/config/vocabularies/Global"
   symlink "${dotfiles}/vale/styles/Global" "${XDG_DATA_HOME}/vale/styles/Global"
   symlink "${dotfiles}/vale/views" "${XDG_DATA_HOME}/vale/styles/config/views"
   vale --config "${XDG_CONFIG_HOME}/vale/.vale.ini" sync >/dev/null 2>&1 ||
     conflict "Vale could not sync its packages, run install again when online."
-}
+)
 
-configure_vim() {
+configure_vim() (
   symlink "${dotfiles}/vim" "${XDG_CONFIG_HOME}/vim"
   migrate "${HOME}/.viminfo" "${XDG_STATE_HOME}/vim/viminfo"
   make_dirs \
@@ -719,15 +719,15 @@ configure_vim() {
     "${XDG_CACHE_HOME}/vim/backup" \
     "${XDG_CACHE_HOME}/vim/swap" \
     "${XDG_CACHE_HOME}/vim/undo"
-}
+)
 
-configure_yamlfmt() {
+configure_yamlfmt() (
   symlink "${dotfiles}/yamlfmt" "${XDG_CONFIG_HOME}/yamlfmt"
-}
+)
 
-configure_yamllint() {
+configure_yamllint() (
   symlink "${dotfiles}/yamllint" "${XDG_CONFIG_HOME}/yamllint"
-}
+)
 
 configure_macos() (
   errors="$(mktemp)"
@@ -739,10 +739,10 @@ configure_macos() (
   rm -f "${errors}"
 )
 
-github_authenticates() {
+github_authenticates() (
   printf '%s\n' "Touch the YubiKey to authenticate with GitHub."
   ssh -T -o StrictHostKeyChecking=accept-new git@github.com 2>&1 | grep -q 'successfully authenticated'
-}
+)
 
 configure_ssh() (
   remote="git@github.com:${repo}.git"
