@@ -1,5 +1,6 @@
 **/.stfolder
 **/.stignore
 git/config-*
+claude/plugins/synced/
 claude/profiles/*
 !claude/profiles/default
