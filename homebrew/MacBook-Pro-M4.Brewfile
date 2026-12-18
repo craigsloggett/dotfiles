@@ -1,5 +1,6 @@
 tap "hashicorp/tap", trusted: true
 tap "lucassabreu/tap", trusted: true
+tap "redpanda-data/tap", trusted: true
 tap "terraform-linters/tap", trusted: true
 
 brew "actionlint"
@@ -15,13 +16,14 @@ brew "gnupg"
 brew "go"
 brew "golangci-lint"
 brew "govulncheck"
-brew "hashicorp/tap/terraform", trusted: true, pin: true
+brew "hashicorp/tap/terraform", trusted: true
 brew "jq"
 brew "mas"
 brew "neovim"
 brew "openssh"
 brew "pass"
 brew "python"
+brew "redpanda-data/tap/redpanda", trusted: true
 brew "ripgrep"
 brew "ruff"
 brew "rumdl"
